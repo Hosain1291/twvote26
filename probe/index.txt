@@ -10,3 +10,9 @@
 000 https://vote2026.cec.gov.tw/zh-TW/TC/63000000000000000.html 0
 8 https://vote.cec.gov.tw/zh-TW/C1/63000000000000000.html -> 403 https://vote.cec.gov.tw/zh-TW/C1/63000000000000000.html 10
 9 https://vote.cec.gov.tw/zh-TW/M1/63000000000000000.html -> 403 https://vote.cec.gov.tw/zh-TW/M1/63000000000000000.html 10
+b1 https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html -> 200 https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html 3299
+b2 https://vote.cec.gov.tw/2026-local/zh-TW/indexM.html -> 200 https://vote.cec.gov.tw/2026-local/zh-TW/indexM.html 3737
+b3 https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html -> 200 https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html 4865
+b4 https://vote.cec.gov.tw/2026-local/zh-TW/C1/63000000000000000.html -> 403 https://vote.cec.gov.tw/2026-local/zh-TW/C1/63000000000000000.html 10
+b5 https://vote.cec.gov.tw/2026-local/zh-TW/TC/00000000000000000.html -> 404 https://vote.cec.gov.tw/2026-local/zh-TW/TC/00000000000000000.html 548
+b6 https://vote.cec.gov.tw/2026-local/zh-TW/C1/00000000000000000.html -> 403 https://vote.cec.gov.tw/2026-local/zh-TW/C1/00000000000000000.html 10
