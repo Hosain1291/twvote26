@@ -1,0 +1,22 @@
+document.addEventListener("DOMContentLoaded", function () {
+    let eventName = '2026election';
+    let appUrl = `https://${window.location.hostname}/events/${eventName}`;
+
+    // 设置 .container 的 data-url
+    let container = document.querySelector('.container');
+    if (container) {
+        container.setAttribute('data-url', appUrl);
+        container.setAttribute('data-event', eventName);
+    }
+
+    // 選單切換
+    document.querySelectorAll('main section .btnList').forEach((btnList) => {
+        btnList.querySelectorAll('li').forEach((li) => {
+            li.addEventListener('click', function () {
+                btnList.querySelectorAll('li').forEach((item) => item.classList.remove('act'));
+                this.classList.add('act');
+            });
+        });
+    });
+    
+});

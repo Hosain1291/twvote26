@@ -1,0 +1,20 @@
+(function() {
+    function getEnvironment() {
+        const hostName = window.location.hostname;
+        return hostName === "news.tvbs.com.tw" ? 'prod' : 'stage';
+    }
+    var scriptUrl = getEnvironment() === 'prod'
+        ? 'https://sdk.tvbs.com.tw/ad/v1/ad-sdk.min.js'
+        : 'https://sdk.tvbs.com.tw/ad/canary/ad-sdk.min.js';
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.async = true;
+    script.src = scriptUrl;
+
+    var firstScript = document.head.querySelector('script');
+    if (firstScript) {
+        document.head.insertBefore(script, firstScript);
+    } else {
+        document.head.appendChild(script);
+    }
+})();

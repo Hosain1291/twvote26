@@ -1,0 +1,41 @@
+$(function() {
+    // 取得菜單位置的函數
+    function getMenuTop() {
+        const $menu = $('header .menu');
+        if ($menu.length) {
+            const offset = $menu.offset();
+            return offset ? offset.top : null;
+        }
+        return null;
+    }
+
+    let $menuTop = null;
+    
+    // 等待 DOM 渲染完成後再取得位置
+    setTimeout(function() {
+        $menuTop = getMenuTop();
+    }, 200);
+
+    // 等待圖片載入完成後再更新位置（備用方案）
+    $(window).on('load', function() {
+        $menuTop = getMenuTop();
+    });
+
+    $(window).scroll(function () {
+        // 如果還沒取得位置，再次嘗試
+        if ($menuTop === null) {
+            $menuTop = getMenuTop();
+        }
+        if ($menuTop !== null) {
+            if ($(window).scrollTop() > $menuTop) {
+                const menuHeight = $('header .menu').outerHeight(true);
+                $('header .menu').addClass('act');
+                $('header .menuHeight').height(menuHeight);
+            } else {
+                $('header .menu').removeClass('act');
+                $('header .menuHeight').height(0);
+            }
+        }
+    });
+});
+

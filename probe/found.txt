@@ -1,0 +1,11 @@
+"application/ld+json"
+"https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap"
+"json"
+"jsonp"
+'/json/2026/councilor.json'
+'/json/2026/mayor.json'
+'/json/2026/referendum.json'
+'/json/electoral-districts_plus.json'
+'/json/party-managements_plus.json'
+'json'
+`${appUrl}/json/nav-bar_plus.json`

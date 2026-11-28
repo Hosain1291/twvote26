@@ -1,0 +1,350 @@
+$(function() {
+    const appUrl = $('.container').data('url');
+    const electedIcon = appUrl + '/images/elected.svg';
+
+    const sixCityNames = {
+        '台北市': true,
+        '新北市': true,
+        '桃園市': true,
+        '台中市': true,
+        '台南市': true,
+        '高雄市': true
+    };
+
+    const partyColorClass = {
+        '中國國民黨': 'color-blue',
+        '國民黨': 'color-blue',
+        '民主進步黨': 'color-green',
+        '民進黨': 'color-green',
+        '台灣民眾黨': 'color-cyan',
+        '民眾黨': 'color-cyan',
+        '無黨籍': 'color-default'
+    };
+
+    let outerMayor = `
+                    <div class="frameBox">
+                        <h2 class="title">其他縣市長票數</h2>
+                        <div class="ticket">
+                            <div class="list">
+                                <ul></ul>
+                            </div>
+                        </div>
+                        <div class="updateTxt"></div>
+                    </div>
+    `;
+    $('#outerMayor').html(outerMayor);
+
+    function esc(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function formatVote(count) {
+        const n = Number(count);
+        if (!isFinite(n)) return '0';
+        return Math.round(n).toLocaleString('en-US');
+    }
+
+    function formatRate(rate) {
+        const text = String(rate == null ? '' : rate).trim();
+        if (!text) return '0%';
+        return text.endsWith('%') ? text : text + '%';
+    }
+
+    // rate 在 JSON 裡是 25.00 這種數字字面值；先改成字串再 parse，小數 0 才不會被吃掉
+    function keepRateText(data) {
+        return String(data == null ? '' : data).replace(
+            /"(rate|agreeVoteRate)"\s*:\s*(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
+            function(_match, key, num) {
+                return '"' + key + '":"' + num + '"';
+            }
+        );
+    }
+
+    // voteCountingList[].data.updateDateTime 為毫秒時間戳（UTC），轉成台灣時間（UTC+8）
+    function formatUpdateTime(value) {
+        if (value == null || value === '') return '';
+        const raw = String(value);
+        const date = new Date(/^\d+$/.test(raw) ? Number(raw) : value);
+        if (isNaN(date.getTime())) return '';
+        const shifted = new Date(date.getTime() + 8 * 60 * 60 * 1000);
+        const m = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(shifted.getUTCDate()).padStart(2, '0');
+        const hh = String(shifted.getUTCHours()).padStart(2, '0');
+        const mm = String(shifted.getUTCMinutes()).padStart(2, '0');
+        const ss = String(shifted.getUTCSeconds()).padStart(2, '0');
+        return shifted.getUTCFullYear() + '/' + m + '/' + d +
+            ' ' + hh + ':' + mm + ':' + ss;
+    }
+
+    function cityTitle(name) {
+        const n = String(name || '').replace(/臺/g, '台');
+        if (n.endsWith('市')) return n.slice(0, -1) + '市長';
+        if (n.endsWith('縣')) return n.slice(0, -1) + '縣長';
+        return n;
+    }
+
+    function candidateNo(no) {
+        if (no == null || no === '') return '';
+        const n = Number(no);
+        return isFinite(n) ? String(n) : String(no);
+    }
+
+    function isElected(candidate) {
+        const value = candidate && candidate.elected;
+        return value === true || value === 1 || value === '1' || value === 'true';
+    }
+
+    function isSixCity(district) {
+        const name = String(district && district.districtName || '').replace(/臺/g, '台');
+        return !!sixCityNames[name];
+    }
+
+    function indexParties(partyData) {
+        const byName = {};
+        const byId = {};
+        ((partyData && partyData.parties) || []).forEach(function(item) {
+            if (!item) return;
+            if (item.party_name) byName[item.party_name] = item;
+            if (item.party_id != null && item.party_id !== '') byId[String(item.party_id)] = item;
+        });
+        return { byName: byName, byId: byId };
+    }
+
+    // 開票 partyId 是中選會代號；名稱對不到時（如無黨籍及未經政黨推薦）改以代號對 party_id
+    function findParty(candidate, parties) {
+        if (!candidate || !parties) return null;
+        const id = candidate.partyId;
+        if (id != null && id !== '' && parties.byId[String(id)]) return parties.byId[String(id)];
+        return parties.byName[candidate.partyName] || null;
+    }
+
+    function colorClass(partyName) {
+        if (!partyName) return 'color-default';
+        return partyColorClass[partyName] || 'color-other';
+    }
+
+    function byNo(a, b) {
+        const noA = Number(a.no);
+        const noB = Number(b.no);
+        const validA = isFinite(noA);
+        const validB = isFinite(noB);
+        if (validA && validB) return noA - noB;
+        if (validA !== validB) return validA ? -1 : 1;
+        return 0;
+    }
+
+    function headerCandidate(candidates) {
+        let elected = null;
+        (candidates || []).forEach(function(candidate) {
+            if (!isElected(candidate)) return;
+            const votes = Number(candidate.votes) || 0;
+            if (!elected || votes > (Number(elected.votes) || 0)) elected = candidate;
+        });
+        return elected;
+    }
+
+    function allMayorsElected(districts) {
+        if (!districts.length) return false;
+        return districts.every(function(district) {
+            return (district.candidates || []).some(isElected);
+        });
+    }
+
+    function candidateRow(candidate, parties) {
+        const party = findParty(candidate, parties);
+        const icon = party && party.party_icon;
+        const partyHtml = icon
+            ? '<div class="party"><img src="' + esc(icon) + '" alt="' + esc(candidate.partyName || '政黨') + '" width="20" height="20"></div>'
+            : '';
+        const electedClass = isElected(candidate) ? 'elected show' : 'elected';
+        const votes = Number(candidate.votes);
+        const voteEnd = isFinite(votes) ? Math.round(votes) : 0;
+        return '<tr>' +
+            '<td><div class="no-box">' +
+                '<div class="' + electedClass + '"><img src="' + esc(electedIcon) + '" alt="elected" width="20" height="20"></div>' +
+                '<span>' + esc(candidateNo(candidate.no)) + '</span>' +
+            '</div></td>' +
+            '<td><div class="name-box">' + partyHtml +
+                '<span class="name">' + esc(candidate.profileName || '') + '</span>' +
+            '</div></td>' +
+            '<td><span class="voteNum" data-vote="' + voteEnd + '">0</span> <span>票</span></td>' +
+            '<td>' + esc(formatRate(candidate.rate)) + '</td>' +
+        '</tr>';
+    }
+
+    function cityItem(district, parties) {
+        const list = (district.candidates || []).slice().sort(byNo);
+        const header = headerCandidate(list);
+        const headerParty = findParty(header, parties);
+        let rows = '';
+        list.forEach(function(candidate) {
+            rows += candidateRow(candidate, parties);
+        });
+        return '<li>' +
+            '<div class="city ' + colorClass((headerParty && headerParty.party_name) || (header && header.partyName)) + '">' + esc(cityTitle(district.districtName)) + '</div>' +
+            '<div class="table"><div class="table-inner"><table>' +
+                '<thead><tr><th>號次</th><th>候選人</th><th>得票數</th><th>得票率</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+            '</table></div></div>' +
+        '</li>';
+    }
+
+    function updateText(updateDateTime) {
+        const time = formatUpdateTime(updateDateTime);
+        const timeText = time ? '最後更新時間：' + time + ' ' : '';
+        return timeText + ' （票數每15秒更新，網頁每5分鐘更新）' +
+            '<br>※票數來源：TVBS開票中心' +
+            '<br>※最後當選名單以中選會公告為準';
+    }
+
+    function equalizeTicketCards() {
+        const $items = $('#outerMayor .ticket .list > ul > li');
+        $items.css('min-height', '');
+        if (!$items.length || window.matchMedia('(max-width: 1023px)').matches) return;
+
+        const rows = [];
+        let row = [];
+        let rowTop = null;
+        $items.each(function() {
+            const top = $(this).offset().top;
+            if (rowTop === null || Math.abs(top - rowTop) > 1) {
+                if (row.length) rows.push(row);
+                row = [this];
+                rowTop = top;
+            } else {
+                row.push(this);
+            }
+        });
+        if (row.length) rows.push(row);
+
+        rows.forEach(function(group) {
+            let max = 0;
+            group.forEach(function(el) {
+                max = Math.max(max, $(el).outerHeight());
+            });
+            if (max) $(group).css('min-height', max);
+        });
+    }
+
+    function drawOuterMayor(voteData, partyData) {
+        const counting = voteData && voteData.voteCountingList;
+        const data = (counting && counting[0] && counting[0].data) || {};
+        const districts = (Array.isArray(data.byDistrict) ? data.byDistrict : []).filter(function(district) {
+            return !isSixCity(district);
+        });
+        const parties = indexParties(partyData);
+        let html = '';
+        districts.forEach(function(district) {
+            html += cityItem(district, parties);
+        });
+        const elected = allMayorsElected(districts);
+        $('#outerMayor').toggleClass('show-rate', elected);
+        $('#outerMayor .list ul').html(html);
+        $('#outerMayor .updateTxt').html(updateText(data.updateDateTime));
+        equalizeTicketCards();
+        animateVotes();
+        if (elected) stopVoteRefresh();
+    }
+
+    function startVote(el) {
+        if (el.getAttribute('data-counted') === '1') return;
+        el.setAttribute('data-counted', '1');
+        const end = Number(el.getAttribute('data-vote'));
+        if (!isFinite(end) || end <= 0 || typeof CountUp !== 'function') {
+            el.textContent = formatVote(end);
+            return;
+        }
+        const counter = new CountUp(el, 0, end, 0, 1.6);
+        if (counter.error) {
+            el.textContent = formatVote(end);
+            return;
+        }
+        counter.start();
+    }
+
+    let voteObserver = null;
+
+    function animateVotes() {
+        if (voteObserver) {
+            voteObserver.disconnect();
+            voteObserver = null;
+        }
+        const nodes = document.querySelectorAll('#outerMayor .voteNum');
+        if (!nodes.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            nodes.forEach(startVote);
+            return;
+        }
+
+        voteObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                startVote(entry.target);
+                voteObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.6 });
+
+        nodes.forEach(function(el) {
+            voteObserver.observe(el);
+        });
+    }
+
+    // 票數讀 mayor.json 的 voteCountingList[].data.byDistrict（排除六都），每 15 秒重抓；各縣市都有當選標記後停止。政黨圖只在第一次讀 party-managements_plus.json
+    const voteRefreshMs = 15000;
+    let partyData = null;
+    let voteLoading = false;
+    let voteTimer = null;
+
+    function stopVoteRefresh() {
+        if (!voteTimer) return;
+        clearInterval(voteTimer);
+        voteTimer = null;
+    }
+
+    function loadOuterMayor() {
+        if (voteLoading) return;
+        voteLoading = true;
+
+        const voteReq = $.ajax({
+            url: appUrl + '/json/2026/mayor.json',
+            method: 'GET',
+            cache: false,
+            crossDomain: true,
+            dataType: 'json',
+            dataFilter: keepRateText
+        });
+
+        function fail(xhr, status, error) {
+            console.error('outer mayor vote ajax error', status, error);
+        }
+
+        if (partyData) {
+            voteReq.done(function(voteData) {
+                drawOuterMayor(voteData, partyData);
+            }).fail(fail).always(function() {
+                voteLoading = false;
+            });
+            return;
+        }
+
+        $.when(
+            voteReq,
+            $.ajax({ url: appUrl + '/json/party-managements_plus.json', method: 'GET', crossDomain: true })
+        ).done(function(voteRes, partyRes) {
+            partyData = partyRes[0];
+            drawOuterMayor(voteRes[0], partyData);
+        }).fail(fail).always(function() {
+            voteLoading = false;
+        });
+    }
+
+    loadOuterMayor();
+    voteTimer = setInterval(loadOuterMayor, voteRefreshMs);
+
+    $(window).on('resize.outerMayorTicket load.outerMayorTicket', equalizeTicketCards);
+});
