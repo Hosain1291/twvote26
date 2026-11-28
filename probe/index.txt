@@ -1,5 +1,11 @@
-200
-js1 https://udn.com/vote2026/js/default.js?20261128203659 137
-js2 https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v21.0&appId=2105892249519752&autoLogAppEvents=1 12459
-js3 https://securepubads.g.doubleclick.net/tag/js/gpt.js 138887
-js4 https://udn.com/upf/static/common/md5.js?1 4838
+r1 votecounting?sort=count HTTP/2 200  access-control-allow-origin: 
+access-control-allow-methods: GET
+access-control-allow-headers: Content-Type
+access-control-allow-credentials: true
+r2 votecounting_mayor?city=63000&sort=count HTTP/2 200  access-control-allow-credentials: true
+r3 votecounting_mayor?city=%E8%87%BA%E5%8C%97%E5%B8%82&sort=count HTTP/2 200  access-control-allow-credentials: true
+r4 setting HTTP/2 200  access-control-allow-origin: 
+access-control-allow-methods: GET
+access-control-allow-headers: Content-Type
+access-control-allow-credentials: true
+r5 votecounting_first HTTP/2 200  access-control-allow-credentials: true

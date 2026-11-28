@@ -1,1 +1,0 @@
-import"./common.js";import"./init_auto_scroll_drag.js";import"./vue.js";initAutoScrollDrag(".header");initAutoScrollDrag(".nav_mobile");

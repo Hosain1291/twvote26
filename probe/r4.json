@@ -1,0 +1,8 @@
+{
+    "standby": false,
+    "lastStage": true,
+    "countingStatus": true,
+    "electedStatus": false,
+    "intervalTimer": 1,
+    "selectDistrict": false
+}

@@ -1,0 +1,16 @@
+HTTP/2 200 
+server: nginx
+content-type: application/json;charset=utf-8; charset=UTF-8
+access-control-allow-origin: 
+access-control-allow-methods: GET
+access-control-allow-headers: Content-Type
+x-vote-cache: HIT
+service-worker-allowed: /
+access-control-allow-credentials: true
+x-e: c-elec-9d69785c8-hggbh
+x-mhn: election-9d69785c8-hggbh
+cache-control: max-age=10
+expires: Sat, 28 Nov 2026 12:38:32 GMT
+date: Sat, 28 Nov 2026 12:38:22 GMT
+content-length: 43776
+
