@@ -1,6 +1,11 @@
 {
- "checkedAt": "2026-11-28T16:21:08+08:00",
+ "checkedAt": "2026-11-28T16:22:27+08:00",
  "sources": {
+  "cec": {
+   "ok": true,
+   "races": 22,
+   "note": "22개 선거구"
+  },
   "vote-live": {
    "ok": true,
    "races": 0,
