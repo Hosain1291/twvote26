@@ -1,0 +1,23 @@
+name: TVBS 확인(임시)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe; cd probe
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          B=https://news.tvbs.com.tw/events/2026election
+          curl -sSL -m 25 -A "$UA" -o page.html -w "%{http_code}\n" $B/vote > index.txt 2>&1 || true
+          grep -oE '(src|href)="[^"]+\.(js|json)[^"]*"' page.html | sed -E 's/^(src|href)="//;s/"$//' | sort -u > assets.txt || true
+          n=0
+          while read a; do n=$((n+1)); case "$a" in http*) u="$a";; /*) u="https://news.tvbs.com.tw$a";; *) u="$B/$a";; esac
+            curl -sSL -m 25 -A "$UA" -o js$n.txt "$u"; echo "js$n $u" >> index.txt; done < assets.txt
+          cat page.html js*.txt 2>/dev/null | grep -oE '["'"'"'`][^"'"'"'` ]*(json|api)[^"'"'"'` ]*["'"'"'`]' | sort -u > found.txt || true
+          for u in $B/json/2026.json $B/json/vote.json https://news.tvbs.com.tw/events/taiwan_election/json/2026.json; do
+            c=$(curl -sSL -m 25 -A "$UA" -o /tmp/x -w "%{http_code} %{size_download}" "$u"); echo "$u -> $c" >> index.txt; head -c 3000 /tmp/x > "try_$(basename $u).txt"; done
+          cd ..; git config user.name twvote26-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe; git commit -qm "probe tvbs" && git pull -q --rebase origin main && git push -q origin HEAD:main
