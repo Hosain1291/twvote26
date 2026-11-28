@@ -1,10 +1,6 @@
 import json,sys,os
-import hanja
-SUR={'沈':'심','葉':'섭','單':'선','解':'해','樂':'악','區':'구','曾':'증','朴':'박'}
-def hn(t):
-    r=hanja.translate(t.replace('瑩','英').replace('蔚','爲').replace('易餘','移餘'),'substitution')
-    if t[0] in SUR: r=SUR[t[0]]+r[1:]
-    return r,''
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hanzi2hangul import name as hn   # 표준중국어 발음 → 국립국어원 중국어 표기법
 # 사용법: python3 scripts/build_cands.py <taiwan-voting-map 폴더>  (osisdie/taiwan-voting-map 을 받아 둔 곳)
 TVM=sys.argv[1] if len(sys.argv)>1 else 'taiwan-voting-map'
 src=json.load(open(TVM+'/elections/2026-local/candidates.json'))
@@ -16,7 +12,7 @@ PARTY={"國民黨":("kmt","국민당","중국국민당"),"民進黨":("dpp","민
 "台灣麻將最大黨":("oth","대만마작최대당","대만마작최대당"),"臺灣SoR無法黨":("oth","대만SoR무법당","대만SoR무법당"),"三勢團結促進聯盟":("oth","삼세단결촉진연맹","삼세단결촉진연맹"),
 "司法正義黨":("oth","사법정의당","사법정의당"),"司法改革黨":("oth","사법개혁당","사법개혁당"),"台灣工黨":("oth","대만노동당","대만노동당"),"台聯黨":("oth","대만단결연맹","대만단결연맹")}
 OVR={}  # name overrides
-out={"note":"후보 명단·기호: osisdie/taiwan-voting-map(MIT) elections/2026-local/candidates.json — 중선회 공보 기준. 한글 표기는 국립국어원 중국어 표기법(표준중국어 발음)으로 자동 변환","races":[]}
+out={"note":"후보 명단·기호: osisdie/taiwan-voting-map(MIT) elections/2026-local/candidates.json — 중선회 공보 기준. 한글 표기는 표준중국어 발음을 국립국어원 중국어 표기법으로 옮김","races":[]}
 by3={r['code']:r for r in src['races']}
 for code5,zh,c3 in COUNTIES:
     r=by3[c3]; b=base['races'][c3]
@@ -24,7 +20,7 @@ for code5,zh,c3 in COUNTIES:
     for c in r['candidates']:
         k,ko,kofull=PARTY[c['party']]
         ko_name,py=hn(c['name'])
-        if c['name'].startswith('黃宏成台灣阿成'): ko_name='황굉성대만아성세계위인재신총통'
+        if c['name'].startswith('黃宏成台灣阿成'): ko_name='황훙청타이완아청스제웨이런차이선쭝퉁'
         cands.append({"no":c['no'],"zh":c['name'],"ko":OVR.get(c['name'],ko_name),"py":py,"party":k,"partyZh":c['party'],"partyKo":ko})
     out['races'].append({"code":code5,"c3":c3,"zh":zh,"ko":KO_AREA[c3],"en":EN[c3],"type":r['type'],"muni":r['type']=="直轄市長",
       "cands":cands,"prev":{"winnerZh":b['winner'],"winnerKo":hn(b['winner'])[0],"party":PARTY.get(b['party'],("oth",))[0],"pct":b.get('pct'),"turnout":b.get('turnout'),"electorate":b.get('electorate')}})
