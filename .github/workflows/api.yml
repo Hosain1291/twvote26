@@ -2,14 +2,17 @@ name: 개표 API 갱신
 
 # 개표 데이터를 받아 api/*.json 을 갱신하고 커밋 → GitHub Pages가 그대로 API로 제공
 #   https://hosain1291.github.io/twvote26/api/results.json
-# 5분마다 시작해서, 개표 시간(대만 11/28 16:00 ~ 11/29 03:00)에는 한 번 실행될 때 50분 동안 1분 간격으로 갱신
+# 한 번 시작하면 최대 5시간 40분 동안 1분 간격으로 갱신하고,
+# 개표 시간(대만 11/28 16:00 ~ 11/29 03:00)이 남아 있으면 끝날 때 스스로 다시 시작함.
+# (GitHub 예약 실행은 자주 늦거나 빠지므로 예약은 예비용)
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: api
@@ -18,14 +21,14 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: 1분 간격으로 갱신
         run: |
           git config user.name "twvote26-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          end=$(( $(date +%s) + 50*60 ))
+          end=$(( $(date +%s) + 340*60 ))
           while :; do
             out=$(python3 scripts/build_api.py) || out="ERROR"
             echo "$(date -u +%H:%M:%S) $out"
@@ -35,8 +38,14 @@ jobs:
               git pull -q --rebase origin main && git push -q origin HEAD:main || echo "push 실패, 다음 회차에 재시도"
             fi
             now=$(date -u +%Y%m%d%H%M)
-            # 개표 시간(2026-11-28 07:50 UTC ~ 11-29 19:00 UTC) 밖이면 한 번만 확인하고 끝냄
-            if [ "$now" -lt 202611280750 ] || [ "$now" -gt 202611291900 ]; then break; fi
+            # 개표가 끝난 뒤(11/29 03:00 대만 = 11/28 19:00 UTC)에는 한 번만 확인하고 끝냄
+            if [ "$now" -gt 202611281900 ]; then break; fi
             [ "$(date +%s)" -ge "$end" ] && break
             sleep 60
           done
+      - name: 개표가 안 끝났으면 다시 시작
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date -u +%Y%m%d%H%M)
+          if [ "$now" -lt 202611281900 ]; then gh workflow run api.yml --ref main -R "$GITHUB_REPOSITORY"; fi
