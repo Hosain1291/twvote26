@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#3a3818">
 <title>2026 대만 지방선거 개표방송</title>
 <meta name="description" content="2026년 11월 28일 대만 지방선거(구합일) 22개 현·시장 개표 현황">
@@ -13,11 +13,12 @@
 :root{--k:1;--bg1:#dedbd1;--bg2:#bfbbae;--ink:#121212;--olive1:#6f6b35;--olive2:#3a3818;--yel:#ffe24a;--gold1:#f8de86;--gold2:#a8761c;
   --kmt:#1f3fae;--dpp:#1a9a3a;--tpp:#22b8b8;--ind:#808080;--oth:#d4701c}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#111;overflow:hidden}
+html,body{height:100%;background:#111;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
+#wrap{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden}
 body{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR','Noto Sans CJK KR',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none}
 .num{font-family:'Archivo Black','Arial Black','KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .hd{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;font-weight:400}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(.01);overflow:hidden;
   background:
    repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 140px,rgba(255,255,255,.18) 140px 300px,rgba(255,255,255,0) 300px 520px),
    radial-gradient(ellipse at 50% 35%,#f2f0e8 0,rgba(242,240,232,0) 60%),
@@ -139,7 +140,7 @@ body{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR','Noto Sans C
 /* ---------- 전체 현황 ---------- */
 .board{position:absolute;left:70px;right:70px;top:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(11,62px);gap:6px 40px}
 .br{display:flex;align-items:stretch;background:rgba(255,255,255,.6);border:2px solid #fff;box-shadow:0 0 0 1px #9c9888;cursor:pointer}
-.br .a{width:150px;display:flex;align-items:center;padding-left:14px;font:400 30px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';background:linear-gradient(180deg,#8a8546,var(--olive2));color:var(--yel);-webkit-text-stroke:1px #1b1a08}
+.br .a{width:150px;display:flex;align-items:center;padding-left:14px;font:400 30px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';background:linear-gradient(180deg,#8a8546,var(--olive2));color:var(--yel);text-shadow:0 1px 2px #000}
 .br .c1{flex:1.25;display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff;font:900 26px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden}
 .br .c1 b,.br .c2 b{margin-left:auto;font:400 26px/1 'Archivo Black'}
 .br .c2{flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;font:700 23px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#333;white-space:nowrap;overflow:hidden}
@@ -234,7 +235,7 @@ body.portrait .status{left:0;right:0;top:auto;bottom:14px;max-width:none;text-al
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="wrap"><div id="stage">
   <div class="topband"></div>
   <div class="logo"><svg viewBox="0 0 150 110" aria-hidden="true">
     <defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#0d2a7a"/></linearGradient>
@@ -272,7 +273,7 @@ body.portrait .status{left:0;right:0;top:auto;bottom:14px;max-width:none;text-al
     <div class="clk">서울<b id="clkS">--:--</b>타이베이<b id="clkT">--:--</b></div></div>
   <div class="sbar" id="sbar"></div>
   <div class="status" id="status">불러오는 중</div>
-</div>
+</div></div>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
@@ -692,17 +693,21 @@ addEventListener('touchend', e => { if(tx === null) return; const dx = e.changed
 
 function fit(){
   // 휴대폰처럼 세로로 긴 화면이면 세로 전용 배치(1080×1920)
-  const portrait = innerHeight > innerWidth * 1.15;
+  const portrait = $('#wrap').clientHeight > $('#wrap').clientWidth * 1.15;
   document.body.classList.toggle('portrait', portrait);
   // 세로 화면은 휴대폰 비율에 맞춰 아래쪽을 늘림(위아래 검은 띠 없이)
-  const W = portrait ? 1080 : 1920, H = portrait ? Math.max(1920, Math.min(2500, Math.round(1080 * innerHeight / innerWidth))) : 1080;
-  const s = Math.min(innerWidth/W, innerHeight/H), st = $('#stage');
+  const W = portrait ? 1080 : 1920, H = portrait ? Math.max(1920, Math.min(2500, Math.round(1080 * $('#wrap').clientHeight / $('#wrap').clientWidth))) : 1080;
+  const st = $('#stage'), vw = $('#wrap').clientWidth, vh = $('#wrap').clientHeight;
+  const s = Math.min(vw/W, vh/H);
   st.style.width = W + 'px'; st.style.height = H + 'px';
   const extra = H - 1920; document.querySelectorAll('.scene').forEach(sc => sc.style.top = portrait ? (170 + Math.round(extra*0.35)) + 'px' : '');
-  st.style.left = '50%'; st.style.top = '50%';
-  st.style.transform = `translate(-50%,-50%) scale(${s})`; st.style.transformOrigin = '50% 50%';
+  // 왼쪽 위 기준으로 줄인 뒤 가운데로 옮김 (휴대폰에서 화면 밖으로 밀려나지 않게)
+  st.style.transformOrigin = '0 0';
+  st.style.transform = `translate(${Math.round((vw - W*s)/2)}px,${Math.round((vh - H*s)/2)}px) scale(${s})`;
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300));
+if(window.visualViewport) visualViewport.addEventListener('resize', fit);
+fit();
 function clocks(){
   const f = tz => new Date().toLocaleTimeString('ko-KR', {timeZone:tz, hour:'2-digit', minute:'2-digit', hour12:false});
   $('#clkS').textContent = f('Asia/Seoul'); $('#clkT').textContent = f('Asia/Taipei');
