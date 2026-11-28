@@ -5,7 +5,7 @@
 **보기:** https://hosain1291.github.io/twvote26/
 
 ## 화면
-- 장면 5개가 자동으로 넘어갑니다: **종합**(정당별 당선·우세 수, 22곳 타일) · **3D 지도** · **직할시장**(6곳) · **현·시장**(16곳) · **전체 현황**
+- 장면 6개가 자동으로 넘어갑니다: **종합**(정당별 당선·우세 수, 22곳 타일) · **3D 지도** · **스윙미터**(2022년 대비 양당 득표 변화) · **직할시장**(6곳) · **현·시장**(16곳) · **전체 현황**
 - 직할시장·현·시장 장면은 선거구마다 8초씩 개표 카드(후보·득표율 막대·표 차이)를 돌려 보여 줍니다. 위쪽 지역 버튼으로 바로 이동
 - 3D 지도: 색 = 1위 정당(옅으면 우세, 진하면 당선·확실), 높이 = 개표율. 지역을 누르면 그 지역 개표 카드로 이동. 진먼·롄장은 위치를 옮겨 확대
 - 휴대폰을 세로로 들면 세로 전용 배치로 바뀝니다 (카드는 후보 2명을 위아래로 크게, 득표율은 가로 막대로)
@@ -42,6 +42,7 @@ GitHub Actions(`.github/workflows/api.yml`)가 5분마다 시작해서, 개표 �
 
 ## 파일
 - `data/candidates.json` — 22개 선거구 후보(기호·한자·한글·정당), 2022년 당선자. 원본: osisdie/taiwan-voting-map(MIT) 후보 명단. `scripts/build_cands.py`로 생성
+- 2022년 정당별 득표(스윙미터용)는 `scripts/add_2022.py`로 `data/candidates.json`에 넣음 (원자료: 중선회 선거자료DB, outsider987/vote 정리본)
 - `data/map.json` — 22개 현·시 경계. `scripts/build_map.py`로 `geoBoundaries-TWN-ADM1_simplified.geojson`에서 생성
 - `scripts/build_api.py` — 개표 데이터 수집
 - `vendor/three.module.min.js` — three.js r170 (MIT)

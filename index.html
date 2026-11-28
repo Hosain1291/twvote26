@@ -170,6 +170,31 @@ body{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR','Noto Sans C
 .msg small{display:block;font:700 30px/1.5 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#777}
 .hint{position:fixed;left:0;right:0;bottom:4px;text-align:center;color:#888;font:12px sans-serif;pointer-events:none}
 
+
+/* ---------- 스윙미터 ---------- */
+.sgauge{position:absolute;left:50px;top:0;width:720px;height:730px;display:flex;flex-direction:column;align-items:center}
+.sgauge svg{width:700px;height:420px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.sval{margin-top:6px;font:400 64px/1.1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-align:center;text-shadow:0 2px 0 #fff}
+.sval b{font:400 96px/1 'Archivo Black';display:block;margin-top:6px}
+.snote{margin-top:16px;font:700 22px/1.5 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#5d5a48;text-align:center;max-width:680px}
+.slist{position:absolute;left:820px;right:50px;top:0;height:730px;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 0 0 2px #8e8a78;padding:12px 18px;display:flex;flex-direction:column}
+.shead{display:flex;justify-content:space-between;align-items:center;font:900 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#555;padding:4px 0 10px;border-bottom:2px solid #c9c5b6}
+.shead b{font:400 24px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#222}
+.shead span:first-child{color:var(--dpp)}.shead span:last-child{color:var(--kmt)}
+#srows{flex:1;display:flex;flex-direction:column;justify-content:space-around;position:relative}
+.srow{display:flex;align-items:center;height:28px;gap:10px}
+.srow .n{width:120px;font:700 21px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';white-space:nowrap}
+.srow .tr{flex:1;height:22px;position:relative;background:linear-gradient(90deg,transparent calc(50% - 1px),#777 calc(50% - 1px),#777 calc(50% + 1px),transparent calc(50% + 1px))}
+.srow .tr u{position:absolute;top:2px;bottom:2px;transition:all .8s}
+.srow .v{width:96px;text-align:right;font:400 20px/1 'Archivo Black'}
+.srow .f{width:60px;font:900 15px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#c4141a}
+.srow.na .v,.srow.na .n{color:#999}
+body.portrait .sgauge{left:40px;width:1000px;height:640px}
+body.portrait .sgauge svg{width:640px;height:384px}
+body.portrait .sval{font-size:54px}body.portrait .sval b{font-size:84px}
+body.portrait .snote{font-size:22px;max-width:960px}
+body.portrait .slist{left:30px;right:30px;top:660px;height:800px}
+body.portrait .srow .n{width:150px;font-size:24px}
 /* ================= 휴대폰 세로 화면 (1080×1920) ================= */
 .hbar{display:none}
 body.portrait #stage{width:1080px;height:1920px}
@@ -261,6 +286,11 @@ body.portrait .status{left:0;right:0;top:auto;bottom:14px;max-width:none;text-al
       <div class="minfo" id="minfo"></div>
       <div class="mstack" id="mstack"></div>
     </div>
+  </section>
+
+  <section class="scene" data-name="스윙미터" data-id="swing">
+    <div class="sgauge"><svg id="gauge" viewBox="0 0 700 420"></svg><div class="sval" id="sval"></div><div class="snote" id="snote"></div></div>
+    <div class="slist"><div class="shead"><span>◀ 민진당 쪽</span><b>2022년 대비 양당 득표 변화</b><span>국민당 쪽 ▶</span></div><div id="srows"></div></div>
   </section>
 
   <section class="scene" data-name="직할시장" data-id="muni"><div class="chips"></div><div class="card"></div></section>
@@ -551,10 +581,55 @@ function tick(){ const el = $('#ticker'); tickX -= 1.6; if(-tickX > el.scrollWid
 function render(){
   const live = Object.keys(LIVE).length > 0;
   $('#live').classList.toggle('on', live); $('#liveTxt').textContent = live ? (RACES.every(r => view(r).st === 'elected') ? '개표 완료' : 'LIVE 개표 중') : (Date.now() < OPEN ? '개표 전' : '개표 대기');
-  renderSum(); renderBoard(); renderTicker();
+  renderSum(); renderBoard(); renderSwing(); renderTicker();
   document.querySelectorAll('.scene[data-id=muni],.scene[data-id=cnty]').forEach(renderCard);
   if(M3) M3.update();
   if(curScene().dataset.id === 'map') mapHead();
+}
+
+
+/* ================= 스윙미터 =================
+ * 양당(국민당·민진당) 득표 중 국민당 몫이 2022년보다 얼마나 늘었나(%p). +면 국민당 쪽, −면 민진당 쪽.
+ * 두 해 모두 두 당 후보가 다 나온 곳만 계산. 전체 값은 2026년 양당 득표로 가중 평균 */
+const SW_MAX = 15;
+function swingOf(r){
+  const p = r.prev, v = view(r);
+  const K = v.cands.filter(c => c.party === 'kmt').reduce((a,c) => a + c.votes, 0), D = v.cands.filter(c => c.party === 'dpp').reduce((a,c) => a + c.votes, 0);
+  const has = r.cands.some(c => c.party === 'kmt') && r.cands.some(c => c.party === 'dpp') && p.kmt > 0 && p.dpp > 0;
+  if(!has) return {r, v, na: true};
+  if(!v.started || K + D === 0) return {r, v, wait: true};
+  const sw = 100 * (K/(K+D) - p.kmt/(p.kmt+p.dpp));
+  return {r, v, sw, w: K + D, flip: v.winner && v.winner.party !== p.party};
+}
+function renderSwing(){
+  const S = RACES.map(swingOf), ok = S.filter(x => x.sw != null);
+  const tot = ok.reduce((a,x) => a + x.w, 0), avg = tot ? ok.reduce((a,x) => a + x.sw*x.w, 0) / tot : 0;
+  // 게이지
+  const cx = 350, cy = 380, R = 300, ang = t => Math.PI * (1 - (t + SW_MAX) / (2*SW_MAX));
+  const pt = (t, rr) => [cx + rr*Math.cos(ang(t)), cy - rr*Math.sin(ang(t))];
+  const arc = (a, b, c) => { const [x1,y1] = pt(a,R), [x2,y2] = pt(b,R), [x3,y3] = pt(b,R-70), [x4,y4] = pt(a,R-70);
+    return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${R-70} ${R-70} 0 0 0 ${x4} ${y4}Z" fill="${c}"/>`; };
+  let g = `<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d5c7"/></linearGradient></defs>
+    <path d="M${cx-R-24} ${cy} A${R+24} ${R+24} 0 0 1 ${cx+R+24} ${cy}Z" fill="url(#gg)" stroke="#8e8a78" stroke-width="3"/>`;
+  for(let t = -SW_MAX; t < SW_MAX; t += 1){ const k = Math.abs(t + .5) / SW_MAX; g += arc(t, t+1, t < 0 ? `rgba(26,154,58,${.25+.75*k})` : `rgba(31,63,174,${.25+.75*k})`); }
+  for(let t = -SW_MAX; t <= SW_MAX; t += 5){ const [x1,y1] = pt(t,R+4), [x2,y2] = pt(t,R+20), [tx,ty] = pt(t,R-100);
+    g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333" stroke-width="3"/><text x="${tx}" y="${ty+8}" text-anchor="middle" font-family="Archivo Black" font-size="24" fill="#333">${t > 0 ? '+' : ''}${t}</text>`; }
+  const a = Math.max(-SW_MAX, Math.min(SW_MAX, avg)), [nx,ny] = pt(a, R-14);
+  g += `<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#c4141a" stroke-width="9" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="24" fill="#3a3818" stroke="#fff" stroke-width="5"/>
+    <text x="${cx-R+30}" y="${cy+34}" font-family="'KookminUniversitySunggokSemiSerif','Noto Sans KR'" font-size="26" fill="#1a9a3a">민진당 쪽</text>
+    <text x="${cx+R-30}" y="${cy+34}" text-anchor="end" font-family="'KookminUniversitySunggokSemiSerif','Noto Sans KR'" font-size="26" fill="#1f3fae">국민당 쪽</text>`;
+  $('#gauge').innerHTML = g;
+  $('#sval').innerHTML = ok.length ? `${avg >= 0 ? '국민당 쪽' : '민진당 쪽'}<b style="color:${avg >= 0 ? 'var(--kmt)' : 'var(--dpp)'}">${avg >= 0 ? '+' : '−'}${Math.abs(avg).toFixed(1)}%p</b>` : `개표 전<b style="color:#999">0.0%p</b>`;
+  const na = S.filter(x => x.na).map(x => SHORT(x.r.ko));
+  $('#snote').innerHTML = `${ok.length}곳 기준 · 2026년 양당 득표로 가중 평균 · 국민당 몫 = 국민당 ÷ (국민당+민진당)` + (na.length ? `<br>비교 제외(어느 해든 두 당 중 한 곳 후보 없음): ${na.join('·')}` : '');
+  const rows = [...S].sort((x,y) => (y.sw ?? -99) - (x.sw ?? -99));
+  $('#srows').innerHTML = rows.map(x => {
+    if(x.sw == null) return `<div class="srow na"><span class="n">${SHORT(x.r.ko)}</span><span class="tr"></span><span class="v">${x.na ? '비교 불가' : '개표 전'}</span><span class="f"></span></div>`;
+    const w = Math.min(50, Math.abs(x.sw) / SW_MAX * 50), pos = x.sw >= 0;
+    return `<div class="srow" data-code="${x.r.code}"><span class="n">${SHORT(x.r.ko)}</span><span class="tr"><u style="${pos ? 'left:50%' : `left:${50-w}%`};width:${w}%;background:${pos ? grad('kmt','90deg') : grad('dpp','270deg')}"></u></span>
+      <span class="v" style="color:${pos ? 'var(--kmt)' : 'var(--dpp)'}">${pos ? '+' : '−'}${Math.abs(x.sw).toFixed(1)}</span><span class="f">${x.flip ? '교체' : ''}</span></div>`;
+  }).join('');
+  if(curScene().dataset.id === 'swing') head('스윙미터', '2022년 대비', overall(), '양당(국민당·민진당) 득표 중 국민당 몫의 변화 · "교체" = 지금 1위 정당이 2022년 당선 정당과 다름');
 }
 
 /* ================= 3D 지도 ================= */
@@ -653,7 +728,7 @@ function mapHead(){ head('지역별 판세', '3D 지도', overall(), '색 = 1위
 const scenes = [...document.querySelectorAll('.scene')];
 let cur = 0, playing = true, sceneStart = Date.now(), cardStart = Date.now();
 const curScene = () => scenes[cur];
-const dur = sc => ({sum:12, map:18, board:14, muni:6*CONFIG.cardSec, cnty:16*CONFIG.cardSec}[sc.dataset.id]) * 1000;
+const dur = sc => ({sum:12, map:18, swing:14, board:14, muni:6*CONFIG.cardSec, cnty:16*CONFIG.cardSec}[sc.dataset.id]) * 1000;
 $('#sbar').innerHTML = `<button class="play" id="playBtn" aria-label="자동 넘김 멈춤">❚❚</button>` + scenes.map((s,i) => `<button data-i="${i}">${s.dataset.name}</button>`).join('');
 function go(i, keepCard){
   cur = (i + scenes.length) % scenes.length; sceneStart = cardStart = Date.now();
