@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-28T23:59:31+08:00",
+ "checkedAt": "2026-11-29T00:00:37+08:00",
  "sources": {
   "udn": {
    "ok": true,
@@ -18,8 +18,8 @@
   },
   "vote-live": {
    "ok": true,
-   "races": 0,
-   "note": "투표 종료 전에 만든 파일 — 무시"
+   "races": 22,
+   "note": "22개 선거구"
   },
   "newtalk": {
    "ok": true,
@@ -28,8 +28,8 @@
   },
   "osisdie": {
    "ok": true,
-   "races": 0,
-   "note": "투표 종료 전에 만든 파일 — 무시"
+   "races": 22,
+   "note": "22개 선거구"
   }
  }
 }
