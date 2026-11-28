@@ -1,0 +1,4 @@
+/vote2026/js/default.js?20261128203659
+https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v21.0&appId=2105892249519752&autoLogAppEvents=1
+https://securepubads.g.doubleclick.net/tag/js/gpt.js
+https://udn.com/upf/static/common/md5.js?1

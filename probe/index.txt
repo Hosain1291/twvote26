@@ -1,0 +1,5 @@
+200
+js1 https://udn.com/vote2026/js/default.js?20261128203659 137
+js2 https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v21.0&appId=2105892249519752&autoLogAppEvents=1 12459
+js3 https://securepubads.g.doubleclick.net/tag/js/gpt.js 138887
+js4 https://udn.com/upf/static/common/md5.js?1 4838
