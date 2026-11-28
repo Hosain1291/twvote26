@@ -1,0 +1,19 @@
+HTTP/2 200 
+x-amz-id-2: 88CFutJ8OR7yS+2ynsmDbUxKgCiit7/fuCPUzr2zhMrh2nM9ROZC4/UZ0svhTAcn1DQSUE3aRj4=
+x-amz-request-id: 63GW1Z4W2DYT0MET
+server: AmazonS3
+last-modified: Sat, 28 Nov 2026 08:35:35 GMT
+etag: "289585e267f0e94fe7e0479cbfba690b"
+x-amz-server-side-encryption: AES256
+accept-ranges: bytes
+content-type: application/json
+content-length: 46617
+expires: Sat, 28 Nov 2026 08:35:35 GMT
+cache-control: max-age=0, no-cache, private
+pragma: no-cache
+date: Sat, 28 Nov 2026 08:35:35 GMT
+alt-svc: h3=":443"; ma=93600,h3-29=":443"; ma=93600
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000
+akamai-cache-status: Miss from child, Miss from parent
+
