@@ -1,6 +1,11 @@
 {
- "checkedAt": "2026-11-28T20:39:29+08:00",
+ "checkedAt": "2026-11-28T20:40:17+08:00",
  "sources": {
+  "udn": {
+   "ok": true,
+   "races": 22,
+   "note": "22개 선거구"
+  },
   "tvbs": {
    "ok": true,
    "races": 22,
@@ -18,8 +23,8 @@
   },
   "newtalk": {
    "ok": true,
-   "races": 0,
-   "note": "0개 선거구"
+   "races": 22,
+   "note": "22개 선거구"
   },
   "osisdie": {
    "ok": true,
