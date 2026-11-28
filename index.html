@@ -281,6 +281,7 @@ import * as THREE from 'three';
 
 /* ================= 설정 =================
  * 개표 데이터는 모두 대만 중앙선거위원회(中選會) 결과를 옮긴 것입니다.
+ *  ⓪ TVBS             — TVBS 개표 페이지가 쓰는 mayor.json (방송사 집계, 가장 빠름 · 개표율은 추정)
  *  ① api/results.json  — 이 레포의 GitHub Actions가 1분마다 여러 출처를 모아 저장
  *  ② vote-live         — outsider987/vote 프로젝트가 중선회 개표 페이지를 받아 공개(CORS 허용)
  *  ③ newtalk           — 신두커(Newtalk) 개표 JSON (브라우저에서 막히면 ①이 대신 받아 옴)
@@ -289,6 +290,7 @@ import * as THREE from 'three';
 const Q = new URLSearchParams(location.search);
 const CONFIG = {
   sources: Q.get('src') ? [Q.get('src')] : [
+    'https://news.tvbs.com.tw/events/2026election/json/2026/mayor.json',   // TVBS 개표 JSON (CORS 허용, 15초마다 갱신)
     'api/results.json',
     'https://vote-live.outsider987.workers.dev/results.json',
     'https://backendapi.newtalk.tw/api/v1/elections/2026-local/mayors/results/all',
@@ -327,7 +329,8 @@ function findPhotos(){
 /* ================= 데이터 정규화 ================= */
 const VAR = {'台':'臺','溫':'温','啟':'啓'};
 const norm = s => String(s||'').replace(/[台溫啟]/g, c => VAR[c]).replace(/[\s‧·]/g,'');
-const tms = v => { if(!v) return null; const t = Date.parse(String(v).replace(/(\.\d{3})\d+/, '$1')); return isNaN(t) ? null : t; };
+const estCounted = (code, cast) => { const p = BYCODE[code].prev, e = (p.electorate||0)*(p.turnout||0)/100; return e ? Math.min(99.9, 100*cast/e) : 0; };   // 2022년 투표수 대비 (추정)
+const tms = v => { if(typeof v === 'number') return v; if(!v) return null; const t = Date.parse(String(v).replace(/(\.\d{3})\d+/, '$1')); return isNaN(t) ? null : t; };
 function check(code, rows){
   const r = BYCODE[code]; if(!r) return null;
   const want = Object.fromEntries(r.cands.map(c => [c.no, norm(c.zh)]));
@@ -348,8 +351,20 @@ function mk(code, rows, rep, tot, rate, upd, fin, src, extra){
 function parse(d, url){
   const out = {}; let ts = null, src = url;
   if(d && d.schema === 1 && d.races && !d.mayors){                     // 내 레포 api/results.json
-    for(const [code, x] of Object.entries(d.races)){ const y = mk(code, x.cands, x.reported, x.total, x.counted, x.updatedAt, x.final, x.src||'api', {turnout:x.turnout}); if(y) out[code] = y; }
+    for(const [code, x] of Object.entries(d.races)){ const y = mk(code, x.cands, x.reported, x.total, x.counted, x.updatedAt, x.final, x.src||'api', {turnout:x.turnout, est:x.est}); if(y) out[code] = y; }
     ts = tms(d.generatedAt); src = 'api';
+  } else if(d && d.voteCountingList){                                  // TVBS
+    const x = (d.voteCountingList[0] || {}).data || {};
+    if(String(x.year) !== '2026' || x.roleName !== '縣市長') return {};
+    const finAll = x.status === 'FINISHED';
+    for(const b of x.byDistrict || []){
+      const code = BYCODE[b.districtId] ? b.districtId : (RACES.find(r => norm(r.zh) === norm(b.districtName))||{}).code; if(!code) continue;
+      const rows = (b.candidates||[]).map(c => ({no:parseInt(c.no,10), name:c.profileName, votes:c.votes, elected:[true,1,'1','true'].includes(c.elected)}));
+      const cast = rows.reduce((a,r) => a + (+r.votes||0), 0), fin = finAll || rows.some(r => r.elected);
+      const y = mk(code, rows, 0, 0, fin ? 100 : estCounted(code, cast), x.updateDateTime, fin, 'tvbs', {est: !fin});
+      if(y) out[code] = y;
+    }
+    ts = tms(x.updateDateTime) || x.updateDateTime; src = 'TVBS';
   } else if(d && d.mayors){                                            // vote-live (outsider987/vote)
     if(d.election !== '2026-local') return {};
     for(const [code, r] of Object.entries(d.mayors)){
@@ -376,7 +391,7 @@ function parse(d, url){
   if(ts && ts < OPEN) return {};
   return {races: out, src};
 }
-const score = x => (x.final?1e9:0) + x.counted*1e6 + x.votes/1e3;
+const score = x => (x.final?1e12:0) + x.votes*10 + x.counted/100;   // 득표가 많이 쌓인 출처 우선
 
 async function fetchJSON(u){
   const r = await fetch(u + (u.includes('?')?'&':'?') + '_=' + Math.floor(Date.now()/15000), {cache:'no-store'});
@@ -433,8 +448,8 @@ function view(r){
     const remain = total * (100/Math.max(counted, .1) - 1);
     if(cands.some(c => c.elected)) st = cands.find(c => c.elected) === a ? 'elected' : 'lead';
     else if(L.final || counted >= 99.9) st = 'elected';
-    else if(counted >= 25 && (a.votes - (b?b.votes:0)) > remain * 0.7) st = 'sure';      // 남은 표를 다 줘도 뒤집기 어려움(추정)
-    else if(counted >= 15 && gap >= 8) st = 'likely';
+    else if(counted >= 40 && (a.votes - (b?b.votes:0)) > remain * 0.7) st = 'sure';      // 남은 표를 다 줘도 뒤집기 어려움(추정)
+    else if(counted >= 30 && gap >= 8) st = 'likely';
   }
   const winner = cands.find(c => c.elected) || (st === 'elected' || st === 'sure' || st === 'likely' || st === 'lead' ? a : null);
   return {r, cands, sorted, total, counted, started, st, a, b, winner, turnout: L && L.turnout};
@@ -445,10 +460,10 @@ const ST = {none:'', lead:'우세', likely:'유력', sure:'확실', elected:'당
 function logoHTML(k){ const p = PARTY[k]; return p.logo ? `<img src="${p.logo}" alt="">` : `<span class="lg">${p.mark}</span>`; }
 function partyName(c){ return c.party === 'oth' ? c.partyKo : PARTY[c.party].ko; }
 
-let curRace = {muni:0, cnty:0};
+let curRace = {muni:0, cnty:0}, EST = false;
 function renderCard(sc){
   const list = sc.dataset.id === 'muni' ? RACES.filter(r => r.muni) : RACES.filter(r => !r.muni);
-  const i = curRace[sc.dataset.id] % list.length, r = list[i], v = view(r);
+  const i = curRace[sc.dataset.id] % list.length, r = list[i], v = view(r); EST = !!(LIVE[r.code] && LIVE[r.code].est);
   sc.querySelector('.chips').innerHTML = list.map((x,j) => { const w = view(x).winner; return `<button data-j="${j}" class="${j===i?'on':''}"><i style="background:${w?PARTY[w.party].color:'#bbb'}"></i>${SHORT(x.ko)}</button>`; }).join('');
   const L = v.sorted[0], R = v.sorted[1];
   const maxp = Math.max(L.pct, R ? R.pct : 0, 1);
@@ -489,10 +504,11 @@ function countySVG(code, fill){
 
 function head(title, sub, counted, line){
   $('#pTitle').textContent = title; $('#pSub').textContent = sub;
-  $('#kCount').textContent = (counted||0).toFixed(1) + '%';
+  $('#kCount').textContent = (EST ? '약 ' : '') + (counted||0).toFixed(1) + '%';
   $('#subLine').textContent = line;
 }
 function overall(){
+  EST = RACES.some(r => LIVE[r.code] && LIVE[r.code].est);
   let rep = 0, tot = 0, cnt = 0, n = 0;
   for(const r of RACES){ const L = LIVE[r.code]; if(L){ n++; cnt += L.counted; if(L.total){ rep += L.reported; tot += L.total; } } }
   return tot ? 100*rep/tot : (n ? cnt/RACES.length : 0);

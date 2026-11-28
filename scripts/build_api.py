@@ -7,6 +7,7 @@ GitHub Actions가 1분마다 실행 → 커밋 → GitHub Pages가 그대로 API
 데이터 출처 (모두 중앙선거위원회 개표 결과를 옮긴 것)
   vote-live : outsider987/vote 프로젝트가 중선회 개표 페이지를 받아 공개하는 results.json
   newtalk   : 신두커(新頭殼 Newtalk) 개표 페이지가 쓰는 현·시장 JSON
+  tvbs      : TVBS 개표 페이지 JSON (1순위 — 방송사 집계라 중선회보다 빠름, 개표율은 2022년 투표수로 추정)
   cec       : 중선회 공식 계표 사이트 vote.cec.gov.tw (1순위, 1분마다 갱신)
   osisdie   : osisdie/taiwan-voting-map(台灣選情戰情室)의 /api/results
 선거구마다 개표가 가장 많이 진행된 출처를 고릅니다. 후보 이름·기호가 2026년 명단과
@@ -23,6 +24,7 @@ CEC_BASE = 'https://vote.cec.gov.tw/2026-local/zh-TW/TC/'   # 중선회 공식 �
 BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 
 SOURCES = {
+    'tvbs': 'https://news.tvbs.com.tw/events/2026election/json/2026/mayor.json',
     'cec': CEC_BASE,
     'vote-live': 'https://vote-live.outsider987.workers.dev/results.json',
     'newtalk': 'https://backendapi.newtalk.tw/api/v1/elections/2026-local/mayors/results/all',
@@ -137,6 +139,27 @@ def from_osisdie(d):
     return out, parse_time(snap.get('updatedAt'))
 
 
+def est_counted(code, cast):
+    p = RACES[code]['prev']
+    exp = (p.get('electorate') or 0) * (p.get('turnout') or 0) / 100
+    return min(99.9, 100.0 * cast / exp) if exp else 0
+
+def from_tvbs(d):
+    x = (d.get('voteCountingList') or [{}])[0].get('data') or {}
+    if str(x.get('year')) != '2026' or x.get('roleName') != '縣市長': raise ValueError('형식 다름')
+    out = {}
+    fin_all = x.get('status') == 'FINISHED'
+    upd = parse_time(x.get('updateDateTime'))
+    for b in x.get('byDistrict') or []:
+        code = b.get('districtId') if b.get('districtId') in RACES else BY_ZH.get(b.get('districtName'))
+        if not code: continue
+        rows = [{'no': int(str(c.get('no'))), 'name': c.get('profileName'), 'votes': c.get('votes') or 0, 'elected': c.get('elected') in (True, 1, '1', 'true')} for c in b.get('candidates') or []]
+        cast = sum(r['votes'] for r in rows)
+        fin = fin_all or any(r['elected'] for r in rows)
+        y = race(code, rows, 0, 0, 100.0 if fin else est_counted(code, cast), iso(upd) if upd else None, fin, 'tvbs')
+        if y: y['est'] = not fin; out[code] = y
+    return out, upd
+
 # ---------- 중선회 공식 페이지 ----------
 import re, html as _html
 from concurrent.futures import ThreadPoolExecutor
@@ -182,9 +205,9 @@ def from_cec(_):
     if not out and errs: raise ValueError(f'{len(errs)}곳 실패: {res[0][2]}')
     return out, parse_time(last)
 
-PARSERS = {'cec': from_cec, 'vote-live': from_vote_live, 'newtalk': from_newtalk, 'osisdie': from_osisdie}
+PARSERS = {'tvbs': from_tvbs, 'cec': from_cec, 'vote-live': from_vote_live, 'newtalk': from_newtalk, 'osisdie': from_osisdie}
 
-def score(x): return (x['final'], x['counted'], x['votes'], x.get('src') == 'cec')   # 같으면 중선회 공식 값 우선
+def score(x): return (x['final'], x['votes'], x['counted'], x.get('src') == 'cec')   # 득표가 많이 쌓인 출처 우선, 같으면 중선회
 
 def main():
     t0 = now()
