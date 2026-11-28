@@ -21,6 +21,7 @@
 
 | 출처 | 내용 |
 |---|---|
+| **중선회 공식 계표 사이트** [vote.cec.gov.tw](https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html) | 1순위. 현·시장 페이지를 1분마다 읽음 (GitHub Actions 경유) |
 | [outsider987/vote](https://github.com/outsider987/vote) `vote-live` | 중선회 개표 페이지를 받아 공개하는 `results.json` (브라우저에서 직접 읽음) |
 | 신두커(Newtalk) 개표 JSON | Newtalk 개표 페이지가 쓰는 현·시장 결과 |
 | [osisdie/taiwan-voting-map](https://github.com/osisdie/taiwan-voting-map) | 台灣選情戰情室 `/api/results` |

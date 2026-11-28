@@ -7,6 +7,7 @@ GitHub Actions가 1분마다 실행 → 커밋 → GitHub Pages가 그대로 API
 데이터 출처 (모두 중앙선거위원회 개표 결과를 옮긴 것)
   vote-live : outsider987/vote 프로젝트가 중선회 개표 페이지를 받아 공개하는 results.json
   newtalk   : 신두커(新頭殼 Newtalk) 개표 페이지가 쓰는 현·시장 JSON
+  cec       : 중선회 공식 계표 사이트 vote.cec.gov.tw (1순위, 1분마다 갱신)
   osisdie   : osisdie/taiwan-voting-map(台灣選情戰情室)의 /api/results
 선거구마다 개표가 가장 많이 진행된 출처를 고릅니다. 후보 이름·기호가 2026년 명단과
 맞지 않거나(예: 2022년 재생 데이터), 투표 종료(대만 16:00) 전 숫자는 버립니다.
@@ -18,7 +19,11 @@ API = os.path.join(ROOT, 'api')
 OPEN = dt.datetime(2026, 11, 28, 8, 0, tzinfo=dt.timezone.utc)   # 대만 16:00 투표 종료
 UA = 'twvote26/1.0 (+https://github.com/Hosain1291/twvote26)'
 
+CEC_BASE = 'https://vote.cec.gov.tw/2026-local/zh-TW/TC/'   # 중선회 공식 계표 사이트(중화전신 운영) 현·시장 페이지
+BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+
 SOURCES = {
+    'cec': CEC_BASE,
     'vote-live': 'https://vote-live.outsider987.workers.dev/results.json',
     'newtalk': 'https://backendapi.newtalk.tw/api/v1/elections/2026-local/mayors/results/all',
     'osisdie': 'https://taiwan-vote-2026.pages.dev/api/results',
@@ -131,9 +136,55 @@ def from_osisdie(d):
         if x: out[code] = x
     return out, parse_time(snap.get('updatedAt'))
 
-PARSERS = {'vote-live': from_vote_live, 'newtalk': from_newtalk, 'osisdie': from_osisdie}
 
-def score(x): return (x['final'], x['counted'], x['votes'])
+# ---------- 중선회 공식 페이지 ----------
+import re, html as _html
+from concurrent.futures import ThreadPoolExecutor
+def _clean(x): return re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
+def get_text(url):
+    req = urllib.request.Request(url, headers={'User-Agent': BROWSER_UA, 'Accept': 'text/html'})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read().decode('utf-8', 'replace')
+def parse_cec_page(code, page):
+    text = _clean(page)
+    m = re.search(r'已送投(?:開)?票所數\s*/\s*總投(?:開)?票所數\s*[:：]\s*([\d,]+)\s*/\s*([\d,]+)', text)
+    if not m: raise ValueError('투표소 수 없음')
+    rep, tot = int(m.group(1).replace(',', '')), int(m.group(2).replace(',', ''))
+    t = re.search(r'資料(?:更新)?時間\s*[:：]\s*(\d{1,2})/(\d{1,2})\s+(\d{1,2}):(\d{2})', text)
+    upd = f'2026-{int(t.group(1)):02d}-{int(t.group(2)):02d}T{int(t.group(3)):02d}:{t.group(4)}:00+08:00' if t else None
+    tb = re.search(r'<table.*?</table>', page, re.S)
+    if not tb: raise ValueError('표 없음')
+    heads = [_clean(h) for h in re.findall(r'<th[^>]*>(.*?)</th>', tb.group(0), re.S)]
+    col = lambda name: next(i for i, h in enumerate(heads) if name in h)
+    ino, iname, ivote = col('號次'), col('姓名'), col('得票數')
+    imark = next((i for i, h in enumerate(heads) if '註記' in h or '當選' in h), None)
+    rows = []
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', tb.group(0), re.S):
+        tds = [_clean(x) for x in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)]
+        if len(tds) < len(heads): continue
+        mark = tds[imark] if imark is not None else ''
+        rows.append({'no': int(tds[ino]), 'name': tds[iname], 'votes': int(tds[ivote].replace(',', '') or 0),
+                     'elected': ('◎' in mark or '●' in mark or '◎' in tds[iname])})
+    return race(code, rows, rep, tot, None, upd, rep == tot and tot > 0, 'cec'), upd
+
+def from_cec(_):
+    out, last = {}, None
+    def one(code):
+        try: return code, parse_cec_page(code, get_text(CEC_BASE + code + '000000000000.html')), None
+        except Exception as e: return code, None, e
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(one, RACES))
+    errs = [c for c, x, e in res if e]
+    for code, x, e in res:
+        if x and x[0]:
+            out[code] = x[0]
+            if x[1] and (last is None or x[1] > last): last = x[1]
+    if not out and errs: raise ValueError(f'{len(errs)}곳 실패: {res[0][2]}')
+    return out, parse_time(last)
+
+PARSERS = {'cec': from_cec, 'vote-live': from_vote_live, 'newtalk': from_newtalk, 'osisdie': from_osisdie}
+
+def score(x): return (x['final'], x['counted'], x['votes'], x.get('src') == 'cec')   # 같으면 중선회 공식 값 우선
 
 def main():
     t0 = now()
@@ -141,7 +192,7 @@ def main():
     best = {}
     for sid, url in SOURCES.items():
         try:
-            d = get(url)
+            d = None if sid == 'cec' else get(url)
             races, ts = PARSERS[sid](d)
             if t0 < OPEN:
                 races = {}; note = '투표 종료 전 — 시험 데이터로 보고 무시'
