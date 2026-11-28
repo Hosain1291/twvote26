@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-28T11:07:18+08:00",
+ "checkedAt": "2026-11-28T16:00:48+08:00",
  "sources": {
   "vote-live": {
    "ok": false,
@@ -8,12 +8,12 @@
   "newtalk": {
    "ok": true,
    "races": 0,
-   "note": "투표 종료 전 — 시험 데이터로 보고 무시"
+   "note": "0개 선거구"
   },
   "osisdie": {
    "ok": true,
    "races": 0,
-   "note": "투표 종료 전 — 시험 데이터로 보고 무시"
+   "note": "투표 종료 전에 만든 파일 — 무시"
   }
  }
 }
