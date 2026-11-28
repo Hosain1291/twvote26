@@ -1,17 +1,19 @@
 {
- "checkedAt": "2026-11-28T10:57:57+08:00",
+ "checkedAt": "2026-11-28T11:07:18+08:00",
  "sources": {
   "vote-live": {
    "ok": false,
-   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+   "error": "HTTPError: HTTP Error 404: Not Found"
   },
   "newtalk": {
-   "ok": false,
-   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+   "ok": true,
+   "races": 0,
+   "note": "투표 종료 전 — 시험 데이터로 보고 무시"
   },
   "osisdie": {
-   "ok": false,
-   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+   "ok": true,
+   "races": 0,
+   "note": "투표 종료 전 — 시험 데이터로 보고 무시"
   }
  }
 }
