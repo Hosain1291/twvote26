@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a3818">
 <title>2026 대만 지방선거 개표방송</title>
 <meta name="description" content="2026년 11월 28일 대만 지방선거(구합일) 22개 현·시장 개표 현황">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +64,7 @@ body{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR','Noto Sans C
 .barc .pct{position:absolute;left:0;right:0;height:62px;background:#fff;border:2px solid #777;display:flex;align-items:center;justify-content:center;font:400 40px/1 'Archivo Black';transition:bottom 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 4px rgba(0,0,0,.25)}
 .mid{position:absolute;left:770px;top:20px;width:380px;height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .mid svg{width:340px;height:300px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+.mid .mt{display:flex;flex-direction:column;align-items:center;gap:10px}
 .mid .rk{font:900 26px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#5d5a48}
 .mid .pv{font:700 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#77735f}
 .pb{position:absolute;top:430px;height:84px;display:flex;align-items:center;box-shadow:0 4px 8px rgba(0,0,0,.3)}
@@ -166,6 +168,69 @@ body{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR','Noto Sans C
 .msg{position:absolute;left:0;right:0;top:300px;text-align:center;font:400 64px/1.3 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#5d5a48;text-shadow:0 2px 0 #fff}
 .msg small{display:block;font:700 30px/1.5 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#777}
 .hint{position:fixed;left:0;right:0;bottom:4px;text-align:center;color:#888;font:12px sans-serif;pointer-events:none}
+
+/* ================= 휴대폰 세로 화면 (1080×1920) ================= */
+.hbar{display:none}
+body.portrait #stage{width:1080px;height:1920px}
+body.portrait .plate{left:186px;min-width:0;padding:0 40px 0 24px}
+body.portrait .plate .t{font-size:50px}
+body.portrait .plate .s{font-size:24px}
+body.portrait .count{top:46px;right:30px;font-size:40px}
+body.portrait .sub{max-width:860px;overflow:hidden;text-overflow:ellipsis;font-size:24px}
+body.portrait .scene{width:1080px;height:1460px}
+body.portrait .topband{right:0}
+body.portrait .nav{height:1460px;width:80px}
+/* 개표 카드 */
+body.portrait .ph{top:20px;width:480px;height:520px}
+body.portrait .ph.l{left:40px}body.portrait .ph.r{left:560px}
+body.portrait .ph .hz{font-size:150px}body.portrait .ph .hz.n4{font-size:116px}
+body.portrait .barc{display:none}
+body.portrait .pb{top:560px;width:480px;height:164px;flex-direction:column}
+body.portrait .pb.l{left:40px}body.portrait .pb.r{left:560px;flex-direction:column}
+body.portrait .pb .pty{flex:none;height:72px;width:100%;font-size:34px}
+body.portrait .pb .nm{width:100%;height:92px;font-size:56px}
+body.portrait .vt{top:744px;width:480px;font-size:86px}
+body.portrait .vt.l{left:40px}body.portrait .vt.r{left:560px}
+body.portrait .hbar{display:block;position:absolute;left:40px;width:1000px;top:870px;height:96px;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 0 0 2px #8e8a78,0 6px 10px rgba(0,0,0,.2)}
+.hbar u{position:absolute;top:0;bottom:0;transition:width 1s}
+.hbar .a{left:0}.hbar .b{right:0}
+.hbar b{position:absolute;top:50%;transform:translateY(-50%);font:400 50px/1 'Archivo Black';color:#fff;text-shadow:0 0 4px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.5)}
+.hbar b.a{left:20px}.hbar b.b{right:20px}
+.hbar i{position:absolute;left:50%;top:-8px;bottom:-8px;border-left:3px dashed #333}
+body.portrait .gl{left:390px;top:990px}
+body.portrait .gap{left:350px;top:1018px;width:380px;height:104px;font-size:60px}
+body.portrait .mid{left:190px;top:1130px;width:700px;height:200px;flex-direction:row;gap:24px}
+body.portrait .mid svg{width:220px;height:190px}
+body.portrait .mid .rk{font-size:30px}
+body.portrait .mid > div{display:flex;flex-direction:column;gap:10px}
+body.portrait .others{left:40px;right:40px;top:1340px;height:auto;flex-wrap:wrap;gap:8px}
+body.portrait .others .o{height:44px;font-size:22px}
+body.portrait .chips{left:40px;right:40px;top:1440px;flex-wrap:wrap;justify-content:center;gap:8px}
+body.portrait .chips button{font-size:24px;padding:10px 12px}
+body.portrait .scene[data-id=cnty] .others{top:1290px}
+body.portrait .scene[data-id=cnty] .chips{top:1370px}
+/* 종합 */
+body.portrait .tally{left:40px;right:40px;top:10px;height:780px;flex-wrap:wrap;gap:20px}
+body.portrait .tp{flex:0 0 calc(50% - 10px);height:380px}
+body.portrait .tp .big{font-size:130px}
+body.portrait .tiles{left:40px;right:40px;top:820px;grid-template-columns:repeat(4,1fr);gap:8px}
+body.portrait .tile{height:96px}
+/* 지도 */
+body.portrait #map3d{left:-40px;top:0;transform:scale(.995);transform-origin:0 0}
+body.portrait .mside{left:40px;top:770px;width:1000px;height:680px}
+/* 전체 현황 */
+body.portrait .board{left:30px;right:30px;grid-template-columns:1fr;grid-template-rows:repeat(22,60px);gap:5px}
+body.portrait .br .a{width:170px}
+/* 하단 */
+body.portrait .lower{top:auto;bottom:270px;height:80px}
+body.portrait .lower .k{width:170px;font-size:32px;line-height:80px}
+body.portrait .lower .tt{line-height:80px}
+body.portrait .lower .clk{width:280px;flex-direction:column;gap:4px;font-size:16px}
+body.portrait .lower .clk b{font-size:24px}
+body.portrait .sbar{top:auto;bottom:50px;height:210px;flex-wrap:wrap;align-content:center;padding:0 20px}
+body.portrait .sbar button{height:76px;font-size:30px;padding:0 20px}
+body.portrait .sbar .play{width:76px}
+body.portrait .status{left:0;right:0;top:auto;bottom:14px;max-width:none;text-align:center;font-size:22px}
 </style>
 </head>
 <body>
@@ -405,7 +470,9 @@ function renderCard(sc){
   const gap = R ? L.votes - R.votes : 0;
   const others = v.sorted.slice(2);
   sc.querySelector('.card').innerHTML = side(L,'l') + side(R,'r') +
-    `<div class="mid">${countySVG(r.code, v.winner ? PARTY[v.winner.party].color : '#a7a395')}<div class="rk">${v.started ? (v.st==='elected'?'당선 확정': v.st==='sure'?'당선 확실(추정)': v.st==='likely'?'당선 유력(추정)':'개표 진행 중') : '개표 전'}</div><div class="pv">2022년 당선 ${esc(r.prev.winnerKo)}(${PARTY[r.prev.party].ko})</div></div>
+    `<div class="mid">${countySVG(r.code, v.winner ? PARTY[v.winner.party].color : '#a7a395')}<div class="mt"><div class="rk">${v.started ? (v.st==='elected'?'당선 확정': v.st==='sure'?'당선 확실(추정)': v.st==='likely'?'당선 유력(추정)':'개표 진행 중') : '개표 전'}</div><div class="pv">2022년 당선 ${esc(r.prev.winnerKo)}(${PARTY[r.prev.party].ko})</div></div></div>
+     <div class="hbar">${R ? `<u class="a" style="width:${v.started?L.pct:50}%;background:${grad(L.party,'90deg')}"></u><u class="b" style="width:${v.started?R.pct:50}%;background:${grad(R.party,'90deg')}"></u><i></i>
+       <b class="a">${v.started?L.pct.toFixed(1)+'%':'–'}</b><b class="b">${v.started?R.pct.toFixed(1)+'%':'–'}</b>` : ''}</div>
      <div class="gl">표 차이</div><div class="gap num">${fmt(gap)}</div>
      <div class="others">${others.map(c => `<div class="o"><i style="background:${PARTY[c.party].color}"></i>${c.no}. ${esc(c.ko)} <span>${esc(partyName(c))}</span> <b>${v.started?c.pct.toFixed(1)+'%':'–'}</b></div>`).join('')}</div>`;
   if(sc.classList.contains('on')) head(`${r.ko}장`, r.muni ? '직할시장 선거' : (r.zh.endsWith('縣') ? '현장 선거' : '시장 선거'), v.counted,
@@ -626,8 +693,14 @@ addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:tru
 addEventListener('touchend', e => { if(tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if(Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); }, {passive:true});
 
 function fit(){
-  const s = Math.min(innerWidth/1920, innerHeight/1080), st = $('#stage');
-  st.style.transform = `scale(${s}) translate(-50%,-50%)`; st.style.transformOrigin = '0 0';
+  // 휴대폰처럼 세로로 긴 화면이면 세로 전용 배치(1080×1920)
+  const portrait = innerHeight > innerWidth * 1.15;
+  document.body.classList.toggle('portrait', portrait);
+  // 세로 화면은 휴대폰 비율에 맞춰 아래쪽을 늘림(위아래 검은 띠 없이)
+  const W = portrait ? 1080 : 1920, H = portrait ? Math.max(1920, Math.min(2500, Math.round(1080 * innerHeight / innerWidth))) : 1080;
+  const s = Math.min(innerWidth/W, innerHeight/H), st = $('#stage');
+  st.style.width = W + 'px'; st.style.height = H + 'px';
+  const extra = H - 1920; document.querySelectorAll('.scene').forEach(sc => sc.style.top = portrait ? (170 + Math.round(extra*0.35)) + 'px' : '');
   st.style.left = '50%'; st.style.top = '50%';
   st.style.transform = `translate(-50%,-50%) scale(${s})`; st.style.transformOrigin = '50% 50%';
 }
