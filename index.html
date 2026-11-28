@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 대만 지방선거 개표방송</title>
+<meta name="description" content="2026년 11월 28일 대만 지방선거(구합일) 22개 현·시장 개표 현황">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'KookminUniversitySunggokSemiSerif';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101541@kmu80sungkoksemiserif/kmu80sungkoksemiserif/KMU80SungkokSemiSerif.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{--k:1;--bg1:#dedbd1;--bg2:#bfbbae;--ink:#121212;--olive1:#6f6b35;--olive2:#3a3818;--yel:#ffe24a;--gold1:#f8de86;--gold2:#a8761c;
+  --kmt:#1f3fae;--dpp:#1a9a3a;--tpp:#22b8b8;--ind:#808080;--oth:#d4701c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden}
+body{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR','Noto Sans CJK KR',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none}
+.num{font-family:'Archivo Black','Arial Black','KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hd{font-family:'KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;font-weight:400}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:
+   repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 140px,rgba(255,255,255,.18) 140px 300px,rgba(255,255,255,0) 300px 520px),
+   radial-gradient(ellipse at 50% 35%,#f2f0e8 0,rgba(242,240,232,0) 60%),
+   linear-gradient(180deg,var(--bg1),var(--bg2))}
+/* ---------- 상단 ---------- */
+.topband{position:absolute;left:0;right:0;top:34px;height:92px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15));border-bottom:2px solid rgba(255,255,255,.6)}
+.logo{position:absolute;left:34px;top:14px;width:150px;height:140px;z-index:5}
+.logo svg{width:150px;height:110px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.logo b{position:absolute;left:0;right:0;top:96px;text-align:center;font:italic 900 44px/1 'Archivo Black',sans-serif;color:#1d3d9c;-webkit-text-stroke:2px #fff;paint-order:stroke;letter-spacing:-1px}
+.plate{position:absolute;left:200px;top:44px;height:76px;min-width:560px;padding:0 44px 0 30px;display:flex;align-items:center;gap:22px;
+  background:linear-gradient(180deg,#8a8546 0,var(--olive1) 40%,var(--olive2) 100%);box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35);
+  clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.plate .t{font:400 56px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;color:var(--yel);-webkit-text-stroke:3px #1b1a08;paint-order:stroke;letter-spacing:.04em;white-space:nowrap}
+.plate .s{font:700 28px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;color:#fff8c8;opacity:.92;white-space:nowrap}
+.count{position:absolute;right:56px;top:50px;font:700 46px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;color:#6b6b6b;text-shadow:0 2px 0 #fff;white-space:nowrap}
+.count b{font-family:'Archivo Black',sans-serif;font-weight:400;color:#555;margin-left:10px}
+.sub{position:absolute;left:204px;top:132px;font:700 26px/1.2 'KookminUniversitySunggokSemiSerif','Noto Sans KR',sans-serif;color:#4a4838;text-shadow:0 1px 0 rgba(255,255,255,.7);white-space:nowrap}
+.live{position:absolute;right:30px;top:6px;display:flex;align-items:center;gap:10px;font:900 24px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#7a7a7a}
+.live i{width:16px;height:16px;border-radius:50%;background:#999}
+.live.on{color:#c4141a}.live.on i{background:#e0141c;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+/* ---------- 장면 ---------- */
+.scene{position:absolute;left:0;top:170px;width:1920px;height:740px;opacity:0;visibility:hidden;transition:opacity .5s}
+.scene.on{opacity:1;visibility:visible}
+/* ---------- 개표 카드(사진 참고) ---------- */
+.card{position:absolute;inset:0}
+.ph{position:absolute;top:20px;width:370px;height:390px;border:5px solid #fff;box-shadow:0 0 0 2px #6e6a5c,0 10px 18px rgba(0,0,0,.35);overflow:hidden}
+.ph.l{left:190px}.ph.r{left:1360px}
+.ph .bg{position:absolute;inset:0}
+.ph .hz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:900 120px/1.02 'Noto Serif TC','Noto Serif CJK TC',serif;color:#fff;text-shadow:0 4px 10px rgba(0,0,0,.45);letter-spacing:.02em}
+.ph .hz.n4{font-size:94px}.ph .hz.long{font-size:30px;writing-mode:horizontal-tb;padding:20px;text-align:center;line-height:1.3}
+.ph .no{position:absolute;left:14px;top:14px;width:74px;height:74px;border-radius:50%;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 40px/1 'Archivo Black';box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ph .no small{font:900 13px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';margin-top:2px}
+.ph .wm{position:absolute;right:-30px;bottom:-30px;width:210px;height:210px;opacity:.18;object-fit:contain}
+.stamp{position:absolute;right:16px;bottom:18px;width:150px;height:150px;border:8px solid #e3131b;border-radius:50%;color:#e3131b;background:rgba(255,255,255,.82);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 54px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';transform:rotate(-14deg);box-shadow:0 0 0 3px #fff;animation:stp .5s ease-out}
+.stamp small{font:900 24px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';margin-top:4px}
+.stamp.like{border-color:#e7a400;color:#c27c00}
+@keyframes stp{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
+.barc{position:absolute;top:20px;width:150px;height:390px}
+.barc.l{left:590px}.barc.r{left:1180px}
+.barc .bar{position:absolute;left:12px;right:12px;bottom:0;transition:height 1s cubic-bezier(.2,.8,.2,1);border:3px solid #fff;border-bottom:0;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.barc .pct{position:absolute;left:0;right:0;height:62px;background:#fff;border:2px solid #777;display:flex;align-items:center;justify-content:center;font:400 40px/1 'Archivo Black';transition:bottom 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 4px rgba(0,0,0,.25)}
+.mid{position:absolute;left:770px;top:20px;width:380px;height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.mid svg{width:340px;height:300px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+.mid .rk{font:900 26px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#5d5a48}
+.mid .pv{font:700 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#77735f}
+.pb{position:absolute;top:430px;height:84px;display:flex;align-items:center;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.pb.l{left:190px;width:740px}.pb.r{left:990px;width:740px;flex-direction:row-reverse}
+.pb .pty{flex:1;height:100%;display:flex;align-items:center;gap:16px;padding:0 18px;color:#fff;font:italic 900 40px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-shadow:0 2px 3px rgba(0,0,0,.45);border-top:3px solid rgba(255,255,255,.55);position:relative}
+.pb.r .pty{flex-direction:row-reverse}
+.pb .pty img,.pb .pty .lg{height:58px;width:auto;max-width:86px;border:2px solid #fff;background:#fff;object-fit:contain}
+.pb .pty .lg{width:58px;display:flex;align-items:center;justify-content:center;font:900 30px/1 'Noto Serif CJK TC',serif;color:#555;font-style:normal;text-shadow:none}
+.pb .nm{width:300px;height:100%;background:#fff;border:3px solid #6e6a5c;display:flex;align-items:center;justify-content:center;font:900 52px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';letter-spacing:.06em;white-space:nowrap}
+.pb .nm.long{font-size:30px;letter-spacing:0}
+.vt{position:absolute;top:530px;width:620px;font:400 112px/1 'Archivo Black';color:#111;text-shadow:0 3px 0 rgba(255,255,255,.75),0 6px 10px rgba(0,0,0,.2)}
+.vt.l{left:190px;text-align:left}.vt.r{left:1110px;text-align:right}
+.gap{position:absolute;left:810px;top:546px;width:300px;height:88px;
+  background:linear-gradient(180deg,#fff3c4 0,var(--gold1) 30%,#d9a43a 62%,var(--gold2) 100%);
+  clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);display:flex;align-items:center;justify-content:center;
+  font:400 50px/1 'Archivo Black';color:#fff;text-shadow:0 0 3px #5a3a00,0 2px 2px #5a3a00,0 -1px 2px #5a3a00}
+.gap::before{content:'';position:absolute;inset:5px;clip-path:inherit;border:0;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%);pointer-events:none}
+.gap.lt::after,.gap.rt::after{content:'';position:absolute;top:30px;border:14px solid transparent}
+.gl{position:absolute;left:810px;top:520px;width:300px;text-align:center;font:900 22px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#6a5520}
+.others{position:absolute;left:190px;right:190px;top:666px;height:58px;display:flex;gap:12px;align-items:center;justify-content:center}
+.others .o{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px 0 0;background:rgba(255,255,255,.75);border:2px solid #8e8a78;font:700 24px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';white-space:nowrap}
+.others .o i{width:14px;height:100%}
+.others .o b{font:400 24px/1 'Archivo Black'}
+.others .o span{color:#666;font-size:20px}
+.chips{position:absolute;right:50px;top:-40px;display:flex;gap:6px}
+.chips button{all:unset;cursor:pointer;padding:6px 8px;font:900 17px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';background:rgba(255,255,255,.55);border:1px solid #9c9888;color:#444}
+.chips button.on{background:#3a3818;color:var(--yel);border-color:#3a3818}
+.chips button i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:1px}
+/* ---------- 종합 ---------- */
+.tally{position:absolute;left:110px;right:110px;top:10px;height:400px;display:flex;gap:30px}
+.tp{flex:1;display:flex;flex-direction:column;align-items:stretch}
+.tp .pty{height:84px;display:flex;align-items:center;gap:16px;padding:0 18px;color:#fff;font:italic 900 42px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-shadow:0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 8px rgba(0,0,0,.3);border-top:3px solid rgba(255,255,255,.55)}
+.tp .pty img,.tp .pty .lg{height:58px;width:auto;max-width:86px;border:2px solid #fff;background:#fff;object-fit:contain}
+.tp .pty .lg{width:58px;display:flex;align-items:center;justify-content:center;font:900 30px/1 'Noto Serif CJK TC',serif;color:#555;font-style:normal;text-shadow:none}
+.tp .box{flex:1;background:rgba(255,255,255,.62);border:3px solid #fff;box-shadow:0 0 0 2px #8e8a78,0 8px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tp .big{font:400 170px/1 'Archivo Black';text-shadow:0 4px 0 #fff,0 8px 12px rgba(0,0,0,.2)}
+.tp .lbl{font:900 30px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#333}
+.tp .lbl b{font:400 34px/1 'Archivo Black';margin-left:8px}
+.tp .prev{font:700 24px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#6a675a}
+.tiles{position:absolute;left:110px;right:110px;top:440px;display:grid;grid-template-columns:repeat(11,1fr);gap:8px}
+.tile{height:128px;position:relative;border:3px solid #fff;box-shadow:0 0 0 1px #8e8a78;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;background:#a7a395;cursor:pointer;overflow:hidden}
+.tile .a{font:400 34px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-shadow:0 2px 2px rgba(0,0,0,.4)}
+.tile .w{font:900 22px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
+.tile .c{font:400 18px/1 'Archivo Black';opacity:.95}
+.tile .st{position:absolute;top:4px;right:4px;font:900 15px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';background:#fff;color:#c4141a;padding:3px 5px}
+.tile.lead{filter:saturate(.75) brightness(1.08)}
+.tile.none{color:#4a4838;background:rgba(255,255,255,.4)}.tile.none .a,.tile.none .w{text-shadow:none}
+/* ---------- 지도 ---------- */
+#map3d{position:absolute;left:40px;top:-10px;width:1160px;height:760px}
+#map3d canvas{display:block}
+.mlabels{position:absolute;inset:0;pointer-events:none}
+.mlabels div{position:absolute;transform:translate(-50%,-100%);font:400 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 2px 3px #000;text-align:center}
+.mlabels div small{display:block;font:900 15px/1.2 'KookminUniversitySunggokSemiSerif','Noto Sans KR';opacity:.95}
+.mside{position:absolute;left:1230px;top:0;width:640px;height:730px;display:flex;flex-direction:column;gap:14px}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font:700 22px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#333}
+.mleg span{display:flex;align-items:center;gap:6px}.mleg i{width:22px;height:22px;border:2px solid #fff}
+.mleg .note{flex-basis:100%;font-size:19px;color:#666;font-weight:500}
+.minfo{flex:1;background:rgba(255,255,255,.62);border:3px solid #fff;box-shadow:0 0 0 2px #8e8a78;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.minfo h3{font:400 50px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';display:flex;align-items:baseline;gap:14px}
+.minfo h3 small{font:700 22px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#666}
+.mrow{display:flex;align-items:center;gap:12px;height:54px}
+.mrow i{width:14px;height:100%}
+.mrow .n{width:190px;font:900 30px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .p{width:120px;font:700 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#555}
+.mrow .bw{flex:1;height:34px;background:rgba(0,0,0,.08);position:relative}
+.mrow .bw u{position:absolute;left:0;top:0;bottom:0;transition:width .8s}
+.mrow .v{width:110px;text-align:right;font:400 30px/1 'Archivo Black'}
+.mstack{height:96px;display:flex;flex-direction:column;gap:8px}
+.mstack .bar{flex:1;display:flex;gap:3px}.mstack .bar i{flex:1;border:2px solid #fff;box-shadow:0 0 0 1px #9c9888}
+.mstack .tx{font:700 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#444;display:flex;gap:16px}
+.minfo .foot{margin-top:auto;font:700 22px/1.4 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#555}
+/* ---------- 전체 현황 ---------- */
+.board{position:absolute;left:70px;right:70px;top:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(11,62px);gap:6px 40px}
+.br{display:flex;align-items:stretch;background:rgba(255,255,255,.6);border:2px solid #fff;box-shadow:0 0 0 1px #9c9888;cursor:pointer}
+.br .a{width:150px;display:flex;align-items:center;padding-left:14px;font:400 30px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';background:linear-gradient(180deg,#8a8546,var(--olive2));color:var(--yel);-webkit-text-stroke:1px #1b1a08}
+.br .c1{flex:1.25;display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff;font:900 26px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden}
+.br .c1 b,.br .c2 b{margin-left:auto;font:400 26px/1 'Archivo Black'}
+.br .c2{flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;font:700 23px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#333;white-space:nowrap;overflow:hidden}
+.br .c2 i{width:10px;height:28px;flex:none}
+.br .ct{width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 22px/1 'Archivo Black';color:#555;background:rgba(0,0,0,.05)}
+.br .ct small{font:700 13px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';margin-bottom:3px}
+.br .s{width:70px;display:flex;align-items:center;justify-content:center;font:900 18px/1.1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#c4141a;text-align:center}
+/* ---------- 하단 ---------- */
+.lower{position:absolute;left:0;right:0;top:925px;height:74px;display:flex;box-shadow:0 -2px 8px rgba(0,0,0,.25)}
+.lower .k{width:200px;background:linear-gradient(180deg,#e3131b,#9a0a10);color:#fff;font:400 34px/74px 'KookminUniversitySunggokSemiSerif','Noto Sans KR';text-align:center;flex:none}
+.lower .tw{flex:1;overflow:hidden;background:linear-gradient(180deg,#2c2b1c,#121209);position:relative}
+.lower .tt{position:absolute;white-space:nowrap;top:0;left:0;font:700 32px/74px 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#fff;will-change:transform}
+.lower .tt b{color:var(--yel);margin:0 6px 0 40px}
+.lower .clk{width:330px;flex:none;background:#0e0e08;color:#cfcbb4;font:700 20px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';display:flex;align-items:center;justify-content:center;gap:10px}
+.lower .clk b{font:400 26px/1 'Archivo Black';color:#fff;margin-right:8px}
+.sbar{position:absolute;left:0;right:0;top:1004px;height:76px;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.08)}
+.sbar button{all:unset;cursor:pointer;height:52px;padding:0 22px;display:flex;align-items:center;font:900 24px/1 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#4a4838;background:rgba(255,255,255,.55);border:2px solid #fff;box-shadow:0 0 0 1px #9c9888;position:relative;overflow:hidden}
+.sbar button.on{background:linear-gradient(180deg,#8a8546,var(--olive2));color:var(--yel)}
+.sbar button.on::after{content:'';position:absolute;left:0;bottom:0;height:4px;background:var(--yel);width:var(--p,0%)}
+.sbar .play{width:52px;padding:0;justify-content:center}
+.status{position:absolute;right:20px;top:1018px;font:500 17px/1.3 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#555;text-align:right;max-width:330px}
+.nav{position:absolute;top:170px;height:740px;width:110px;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.nav:hover{opacity:1}.nav span{font:900 90px/1 sans-serif;color:rgba(0,0,0,.35)}
+.nav.prev{left:0}.nav.next{right:0}
+#map3d,.chips,.tile,.br{z-index:4}
+.msg{position:absolute;left:0;right:0;top:300px;text-align:center;font:400 64px/1.3 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#5d5a48;text-shadow:0 2px 0 #fff}
+.msg small{display:block;font:700 30px/1.5 'KookminUniversitySunggokSemiSerif','Noto Sans KR';color:#777}
+.hint{position:fixed;left:0;right:0;bottom:4px;text-align:center;color:#888;font:12px sans-serif;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topband"></div>
+  <div class="logo"><svg viewBox="0 0 150 110" aria-hidden="true">
+    <defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#0d2a7a"/></linearGradient>
+      <linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#a70d12"/></linearGradient>
+      <linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd06b"/><stop offset="1" stop-color="#0d7a2c"/></linearGradient></defs>
+    <ellipse cx="75" cy="56" rx="70" ry="50" fill="#fff"/>
+    <path d="M24 70 C30 30 72 10 112 26 C88 26 66 40 58 62 Z" fill="url(#lgB)"/>
+    <path d="M126 44 C120 82 80 102 40 88 C64 88 86 74 94 52 Z" fill="url(#lgR)"/>
+    <path d="M60 64 L75 34 L90 64 L75 80 Z" fill="url(#lgG)" stroke="#fff" stroke-width="3"/>
+  </svg><b>2026</b></div>
+  <div class="plate"><span class="t hd" id="pTitle">대만 지방선거</span><span class="s" id="pSub">22개 현·시장</span></div>
+  <div class="count" id="countBox">개표<b class="num" id="kCount">0.0%</b></div>
+  <div class="sub" id="subLine">2026년 11월 28일 · 구합일(九合一) 지방선거</div>
+  <div class="live" id="live"><i></i><span id="liveTxt">개표 전</span></div>
+
+  <section class="scene" data-name="종합" data-id="sum">
+    <div class="tally" id="tally"></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="scene" data-name="3D 지도" data-id="map">
+    <div id="map3d"><div class="mlabels" id="mlabels"></div></div>
+    <div class="mside">
+      <div class="mleg" id="mleg"></div>
+      <div class="minfo" id="minfo"></div>
+      <div class="mstack" id="mstack"></div>
+    </div>
+  </section>
+
+  <section class="scene" data-name="직할시장" data-id="muni"><div class="chips"></div><div class="card"></div></section>
+  <section class="scene" data-name="현·시장" data-id="cnty"><div class="chips"></div><div class="card"></div></section>
+
+  <section class="scene" data-name="전체 현황" data-id="board"><div class="board" id="board"></div></section>
+
+  <div class="nav prev" id="navPrev"><span>‹</span></div><div class="nav next" id="navNext"><span>›</span></div>
+  <div class="lower"><div class="k">개표 속보</div><div class="tw"><div class="tt" id="ticker"></div></div>
+    <div class="clk">서울<b id="clkS">--:--</b>타이베이<b id="clkT">--:--</b></div></div>
+  <div class="sbar" id="sbar"></div>
+  <div class="status" id="status">불러오는 중</div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ================= 설정 =================
+ * 개표 데이터는 모두 대만 중앙선거위원회(中選會) 결과를 옮긴 것입니다.
+ *  ① api/results.json  — 이 레포의 GitHub Actions가 1분마다 여러 출처를 모아 저장
+ *  ② vote-live         — outsider987/vote 프로젝트가 중선회 개표 페이지를 받아 공개(CORS 허용)
+ *  ③ newtalk           — 신두커(Newtalk) 개표 JSON (브라우저에서 막히면 ①이 대신 받아 옴)
+ * 선거구마다 개표가 가장 많이 진행된 값을 씁니다. ?src=주소 로 다른 JSON 지정 가능.
+ */
+const Q = new URLSearchParams(location.search);
+const CONFIG = {
+  sources: Q.get('src') ? [Q.get('src')] : [
+    'api/results.json',
+    'https://vote-live.outsider987.workers.dev/results.json',
+    'https://backendapi.newtalk.tw/api/v1/elections/2026-local/mayors/results/all',
+  ],
+  refreshSec: 20,
+  cardSec: 8,
+};
+const OPEN = Date.parse('2026-11-28T16:00:00+08:00');   // 투표 종료 = 개표 시작
+const SIM = Q.has('sim') ? Math.min(1, Math.max(0, +Q.get('sim') || .5)) : null;   // 화면 점검용 가상 개표
+
+const PARTY = {
+  kmt:{ko:'국민당', full:'중국국민당', color:'#1f3fae', g:['#4f78ea','#1f3fae','#0e2370'], logo:'img/kmt.svg'},
+  dpp:{ko:'민진당', full:'민주진보당', color:'#1a9a3a', g:['#4cd06c','#1a9a3a','#0b6223'], logo:'img/dpp.svg'},
+  tpp:{ko:'민중당', full:'대만민중당', color:'#22b8b8', g:['#64e3df','#22b8b8','#11807f'], logo:'img/tpp.webp'},
+  ind:{ko:'무소속', full:'무소속', color:'#808080', g:['#b4b4b4','#808080','#555'], mark:'無'},
+  oth:{ko:'기타', full:'기타 정당', color:'#d4701c', g:['#ffa050','#d4701c','#8e4508'], mark:'他'},
+};
+const grad = (k, dir='180deg') => `linear-gradient(${dir},${PARTY[k].g[0]} 0,${PARTY[k].g[1]} 45%,${PARTY[k].g[2]} 100%)`;
+const fmt = n => (n||0).toLocaleString('ko-KR');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SHORT = c => { const s = c.replace(/(시|현)$/, ''); return RACES.filter(r => r.ko.replace(/(시|현)$/, '') === s).length > 1 ? c : s; };
+
+let RACES = [], BYCODE = {}, MAP = null, LIVE = {}, LAST = null, LASTSRC = '';
+
+/* ================= 데이터 정규화 ================= */
+const VAR = {'台':'臺','溫':'温','啟':'啓'};
+const norm = s => String(s||'').replace(/[台溫啟]/g, c => VAR[c]).replace(/[\s‧·]/g,'');
+const tms = v => { if(!v) return null; const t = Date.parse(String(v).replace(/(\.\d{3})\d+/, '$1')); return isNaN(t) ? null : t; };
+function check(code, rows){
+  const r = BYCODE[code]; if(!r) return null;
+  const want = Object.fromEntries(r.cands.map(c => [c.no, norm(c.zh)]));
+  const out = {};
+  for(const x of rows){
+    const no = +x.no; if(!(no in want)) return null;
+    if(x.name && norm(x.name) !== want[no]) return null;        // 2022년 재생 데이터 등은 버림
+    out[no] = {no, votes: +x.votes || 0, elected: !!x.elected};
+  }
+  if(!Object.keys(out).length) return null;
+  return r.cands.map(c => out[c.no] || {no:c.no, votes:0, elected:false});
+}
+function mk(code, rows, rep, tot, rate, upd, fin, src, extra){
+  const c = check(code, rows); if(!c) return null;
+  if(tot) rate = 100*rep/tot;
+  return Object.assign({counted:+rate||0, reported:rep||0, total:tot||0, final:!!fin, updatedAt:upd, src, cands:c, votes:c.reduce((a,b)=>a+b.votes,0)}, extra||{});
+}
+function parse(d, url){
+  const out = {}; let ts = null, src = url;
+  if(d && d.schema === 1 && d.races && !d.mayors){                     // 내 레포 api/results.json
+    for(const [code, x] of Object.entries(d.races)){ const y = mk(code, x.cands, x.reported, x.total, x.counted, x.updatedAt, x.final, x.src||'api', {turnout:x.turnout}); if(y) out[code] = y; }
+    ts = tms(d.generatedAt); src = 'api';
+  } else if(d && d.mayors){                                            // vote-live (outsider987/vote)
+    if(d.election !== '2026-local') return {};
+    for(const [code, r] of Object.entries(d.mayors)){
+      const st = r.stations || {}, tu = r.turnout;
+      const y = mk(code, (r.candidates||[]).map(c => ({no:c.no, name:c.name, votes:c.votes, elected:c.mark==='elected'})), st.reported, st.total, null, r.updatedAt||d.generatedAt, d.stage==='final', 'vote-live',
+        tu && tu.electors ? {turnout: 100*tu.cast/tu.electors} : null);
+      if(y) out[code] = y;
+    }
+    ts = tms(d.generatedAt); src = 'vote-live';
+  } else if(d && d.result && d.result.cities){                         // Newtalk
+    const meta = d.result.meta || {}; if(meta.eventCode !== '2026-local') return {};
+    for(const c of d.result.cities){
+      const code = BYCODE[c.areaCode] ? c.areaCode : (RACES.find(r => norm(r.zh) === norm(c.areaName))||{}).code;
+      if(!code || c.isStale || c.contestStatus === 'default') continue;
+      const opts = (c.options||[]).filter(o => (o.optionType||'candidate') === 'candidate');
+      if(opts.every(o => o.votes == null)) continue;
+      const s = c.summary || {};
+      const y = mk(code, opts.map(o => ({no:o.ballotNumber, name:o.candidateName, votes:o.votes, elected:o.isElected===true})), s.reportedPrecincts, s.totalPrecincts, s.reportingRate, c.sourceUpdatedAt, c.contestStatus==='final', 'newtalk',
+        s.turnoutRate != null ? {turnout:+s.turnoutRate} : null);
+      if(y) out[code] = y;
+    }
+    src = 'newtalk';
+  }
+  if(ts && ts < OPEN) return {};
+  return {races: out, src};
+}
+const score = x => (x.final?1e9:0) + x.counted*1e6 + x.votes/1e3;
+
+async function fetchJSON(u){
+  const r = await fetch(u + (u.includes('?')?'&':'?') + '_=' + Math.floor(Date.now()/15000), {cache:'no-store'});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function refresh(){
+  if(SIM !== null){ simulate(); return; }
+  if(Date.now() < OPEN - 60e3){ setStatus('개표는 대만 16:00(한국 17:00)에 시작합니다'); render(); return; }
+  const got = await Promise.allSettled(CONFIG.sources.map(fetchJSON));
+  const ok = [];
+  got.forEach((g, i) => {
+    if(g.status !== 'fulfilled') return;
+    const p = parse(g.value, CONFIG.sources[i]); if(!p.races) return;
+    ok.push(p.src);
+    for(const [code, x] of Object.entries(p.races)) if(!LIVE[code] || score(x) >= score(LIVE[code])) LIVE[code] = x;
+  });
+  if(ok.length){ LAST = Date.now(); LASTSRC = [...new Set(ok)].join(' · '); }
+  setStatus(ok.length ? `${new Date(LAST).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})} 갱신 · ${LASTSRC}` : '데이터를 받지 못함 — 잠시 후 다시 시도');
+  render();
+}
+function setStatus(t){ $('#status').textContent = t; }
+
+/* 화면 점검용 가상 개표 (?sim=0.4) — 실제 숫자 아님 */
+function simulate(){
+  let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+  for(const r of RACES){
+    const f = Math.min(1, SIM * (0.6 + rnd()*0.8));
+    const w = r.cands.map(c => ({kmt:46,dpp:44,tpp:30,ind:6,oth:1.5}[c.party]) * (0.6+rnd()*0.8));
+    const sum = w.reduce((a,b)=>a+b,0), tot = (r.prev.electorate||300000)*0.65*f;
+    const cands = r.cands.map((c,i) => ({no:c.no, votes:Math.round(tot*w[i]/sum), elected:false}));
+    if(f >= 1){ const m = Math.max(...cands.map(c=>c.votes)); cands.find(c=>c.votes===m).elected = true; }
+    LIVE[r.code] = {counted: f*100, final: f>=1, cands, votes: cands.reduce((a,b)=>a+b.votes,0), turnout: 60+rnd()*10, src:'sim'};
+  }
+  setStatus('가상 개표(화면 점검용) — 실제 결과 아님'); render();
+}
+
+/* ================= 판세 계산 ================= */
+const PRI = {kmt:0, dpp:1, tpp:2, ind:3, oth:4};
+function view(r){
+  const L = LIVE[r.code];
+  const cands = r.cands.map(c => { const x = L ? L.cands.find(k => k.no === c.no) : null; return {...c, votes: x ? x.votes : 0, elected: x ? x.elected : false}; });
+  const total = cands.reduce((a,b)=>a+b.votes,0);
+  cands.forEach(c => c.pct = total ? 100*c.votes/total : 0);
+  const started = !!L && total > 0;
+  const sorted = started ? [...cands].sort((a,b) => b.votes - a.votes || a.no - b.no)
+                         : [...cands].sort((a,b) => (PRI[a.party]-PRI[b.party]) || a.no - b.no);
+  const counted = L ? L.counted : 0;
+  const [a, b] = sorted;
+  let st = 'none';
+  if(started){
+    st = 'lead';
+    const gap = a.pct - (b ? b.pct : 0);
+    const remain = total * (100/Math.max(counted, .1) - 1);
+    if(cands.some(c => c.elected)) st = cands.find(c => c.elected) === a ? 'elected' : 'lead';
+    else if(L.final || counted >= 99.9) st = 'elected';
+    else if(counted >= 25 && (a.votes - (b?b.votes:0)) > remain * 0.7) st = 'sure';      // 남은 표를 다 줘도 뒤집기 어려움(추정)
+    else if(counted >= 15 && gap >= 8) st = 'likely';
+  }
+  const winner = cands.find(c => c.elected) || (st === 'elected' || st === 'sure' || st === 'likely' || st === 'lead' ? a : null);
+  return {r, cands, sorted, total, counted, started, st, a, b, winner, turnout: L && L.turnout};
+}
+const ST = {none:'', lead:'우세', likely:'유력', sure:'확실', elected:'당선'};
+
+/* ================= 그리기 ================= */
+function logoHTML(k){ const p = PARTY[k]; return p.logo ? `<img src="${p.logo}" alt="">` : `<span class="lg">${p.mark}</span>`; }
+function partyName(c){ return c.party === 'oth' ? c.partyKo : PARTY[c.party].ko; }
+
+let curRace = {muni:0, cnty:0};
+function renderCard(sc){
+  const list = sc.dataset.id === 'muni' ? RACES.filter(r => r.muni) : RACES.filter(r => !r.muni);
+  const i = curRace[sc.dataset.id] % list.length, r = list[i], v = view(r);
+  sc.querySelector('.chips').innerHTML = list.map((x,j) => { const w = view(x).winner; return `<button data-j="${j}" class="${j===i?'on':''}"><i style="background:${w?PARTY[w.party].color:'#bbb'}"></i>${SHORT(x.ko)}</button>`; }).join('');
+  const L = v.sorted[0], R = v.sorted[1];
+  const maxp = Math.max(L.pct, R ? R.pct : 0, 1);
+  const H = 390 - 62;
+  const side = (c, s) => {
+    if(!c) return '';
+    const p = PARTY[c.party], h = v.started ? Math.max(6, H * 0.94 * c.pct / maxp) : 6;
+    const hz = c.zh.length > 6 ? 'long' : c.zh.length >= 4 ? 'n4' : '';
+    const stamp = (c === v.a && v.started && (v.st === 'elected' || v.st === 'sure')) ? `<div class="stamp">당선<small>${v.st==='sure'?'확실':''}</small></div>`
+                : (c === v.a && v.st === 'likely') ? `<div class="stamp like">유력<small>당선</small></div>` : '';
+    const nm = c.ko.length > 5 ? 'long' : '';
+    return `<div class="ph ${s}"><div class="bg" style="background:${grad(c.party,'160deg')}"></div>${p.logo?`<img class="wm" src="${p.logo}" alt="">`:''}
+        <div class="hz ${hz}">${esc(c.zh)}</div><div class="no">${c.no}<small>號</small></div>${stamp}</div>
+      <div class="barc ${s}"><div class="bar" style="height:${h}px;background:${grad(c.party,'90deg')}"></div><div class="pct num" style="bottom:${h}px">${v.started ? c.pct.toFixed(1)+'%' : '–'}</div></div>
+      <div class="pb ${s}"><div class="pty" style="background:${grad(c.party)}">${logoHTML(c.party)}<span>${esc(partyName(c))}</span></div><div class="nm ${nm}">${esc(c.ko)}</div></div>
+      <div class="vt ${s} num">${fmt(c.votes)}</div>`;
+  };
+  const gap = R ? L.votes - R.votes : 0;
+  const others = v.sorted.slice(2);
+  sc.querySelector('.card').innerHTML = side(L,'l') + side(R,'r') +
+    `<div class="mid">${countySVG(r.code, v.winner ? PARTY[v.winner.party].color : '#a7a395')}<div class="rk">${v.started ? (v.st==='elected'?'당선 확정': v.st==='sure'?'당선 확실(추정)': v.st==='likely'?'당선 유력(추정)':'개표 진행 중') : '개표 전'}</div><div class="pv">2022년 당선 ${esc(r.prev.winnerKo)}(${PARTY[r.prev.party].ko})</div></div>
+     <div class="gl">표 차이</div><div class="gap num">${fmt(gap)}</div>
+     <div class="others">${others.map(c => `<div class="o"><i style="background:${PARTY[c.party].color}"></i>${c.no}. ${esc(c.ko)} <span>${esc(partyName(c))}</span> <b>${v.started?c.pct.toFixed(1)+'%':'–'}</b></div>`).join('')}</div>`;
+  if(sc.classList.contains('on')) head(`${r.ko}장`, r.muni ? '직할시장 선거' : (r.zh.endsWith('縣') ? '현장 선거' : '시장 선거'), v.counted,
+    `${r.zh} · 후보 ${r.cands.length}명${v.turnout ? ' · 투표율 ' + v.turnout.toFixed(1) + '%' : ''}`);
+}
+const SVGCACHE = {};
+function countySVG(code, fill){
+  const c = MAP && MAP.counties.find(x => x.code === code); if(!c) return '';
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const p of c.polys) for(const ring of p) for(let i=0;i<ring.length;i+=2){ x0=Math.min(x0,ring[i]);x1=Math.max(x1,ring[i]);y0=Math.min(y0,ring[i+1]);y1=Math.max(y1,ring[i+1]); }
+  const d = c.polys.map(p => p.map(ring => 'M' + ring.reduce((s,v,i) => s + (i%2 ? ',' : (i ? 'L' : '')) + v.toFixed(1), '') + 'Z').join('')).join('');
+  const pad = Math.max(x1-x0, y1-y0) * .06;
+  return `<svg viewBox="${x0-pad} ${y0-pad} ${x1-x0+2*pad} ${y1-y0+2*pad}" preserveAspectRatio="xMidYMid meet"><path d="${d}" fill="${fill}" stroke="#fff" stroke-width="${(x1-x0)/90}" fill-rule="evenodd"/></svg>`;
+}
+
+function head(title, sub, counted, line){
+  $('#pTitle').textContent = title; $('#pSub').textContent = sub;
+  $('#kCount').textContent = (counted||0).toFixed(1) + '%';
+  $('#subLine').textContent = line;
+}
+function overall(){
+  let rep = 0, tot = 0, cnt = 0, n = 0;
+  for(const r of RACES){ const L = LIVE[r.code]; if(L){ n++; cnt += L.counted; if(L.total){ rep += L.reported; tot += L.total; } } }
+  return tot ? 100*rep/tot : (n ? cnt/RACES.length : 0);
+}
+
+function renderSum(){
+  const V = RACES.map(view);
+  const T = {kmt:{w:0,l:0,p:0}, dpp:{w:0,l:0,p:0}, tpp:{w:0,l:0,p:0}, ind:{w:0,l:0,p:0}};
+  const key = k => k === 'oth' ? 'ind' : k;
+  for(const v of V){
+    T[key(v.r.prev.party)].p++;
+    if(v.winner){ const t = T[key(v.winner.party)]; (v.st === 'elected' || v.st === 'sure') ? t.w++ : t.l++; }
+  }
+  $('#tally').innerHTML = Object.entries(T).map(([k,t]) => `<div class="tp"><div class="pty" style="background:${grad(k)}">${logoHTML(k)}<span>${k==='ind'?'무소속·기타':PARTY[k].ko}</span></div>
+    <div class="box"><div class="big num">${t.w}</div><div class="lbl">당선·확실</div><div class="lbl">우세·유력<b class="num">${t.l}</b></div><div class="prev">2022년 ${t.p}곳</div></div></div>`).join('');
+  $('#tiles').innerHTML = V.map(v => {
+    const w = v.winner, cls = !w ? 'none' : (v.st === 'elected' || v.st === 'sure') ? 'won' : 'lead';
+    return `<div class="tile ${cls}" data-code="${v.r.code}" style="${w ? 'background:' + grad(w.party) : ''}">${w && (v.st==='elected'||v.st==='sure') ? `<span class="st">${ST[v.st]}</span>` : ''}
+      <div class="a">${SHORT(v.r.ko)}</div><div class="w">${w ? esc(w.ko) : '개표 전'}</div><div class="c">${v.started ? v.counted.toFixed(0)+'%' : ''}</div></div>`;
+  }).join('');
+  if(curScene().dataset.id === 'sum') head('22개 현·시장 판세', '전국 종합', overall(), '6개 직할시장 + 16개 현·시장 · 숫자는 당선·당선 확실 곳 수 (확실·유력은 이 사이트의 추정)');
+}
+function renderBoard(){
+  $('#board').innerHTML = RACES.map(r => { const v = view(r), a = v.sorted[0], b = v.sorted[1];
+    return `<div class="br" data-code="${r.code}"><div class="a">${SHORT(r.ko)}</div>
+      <div class="c1" style="background:${grad(a.party,'90deg')}">${esc(a.ko)} <small style="font-size:18px;opacity:.85">${esc(partyName(a))}</small><b>${v.started?a.pct.toFixed(1)+'%':''}</b></div>
+      <div class="c2"><i style="background:${PARTY[b.party].color}"></i>${esc(b.ko)}<b>${v.started?b.pct.toFixed(1)+'%':''}</b></div>
+      <div class="ct"><small>개표</small>${v.started ? v.counted.toFixed(1) : '–'}</div><div class="s">${ST[v.st]}</div></div>`; }).join('');
+  if(curScene().dataset.id === 'board') head('전체 개표 현황', '22개 현·시장', overall(), '1위 후보 · 2위 후보 · 개표율 · 판세 (우세·유력·확실은 추정)');
+}
+function renderTicker(){
+  const items = RACES.map(view).filter(v => v.started).sort((a,b) => (b.r.muni - a.r.muni) || (b.counted - a.counted)).map(v =>
+    `<b>${v.r.ko}</b>${esc(v.a.ko)}(${partyName(v.a)}) ${v.a.pct.toFixed(1)}% ${ST[v.st]}${v.b ? ` · ${esc(v.b.ko)} ${v.b.pct.toFixed(1)}%` : ''} · 개표 ${v.counted.toFixed(1)}%`);
+  const t = items.length ? items.join('') : (Date.now() < OPEN ? '<b>안내</b>투표는 대만 시각 16:00(한국 17:00)에 끝나고 곧바로 개표를 시작합니다 <b>투표 시간</b>08:00 ~ 16:00 (한국 09:00 ~ 17:00) <b>선거</b>직할시장 6 · 현·시장 16 등 11,051명을 뽑는 구합일 지방선거' : '<b>개표</b>개표 결과가 들어오는 대로 전해 드립니다');
+  const el = $('#ticker'); if(el.dataset.t !== t){ el.dataset.t = t; el.innerHTML = t + t; }
+}
+let tickX = 0;
+function tick(){ const el = $('#ticker'); tickX -= 1.6; if(-tickX > el.scrollWidth/2) tickX = 0; el.style.transform = `translateX(${tickX}px)`; requestAnimationFrame(tick); }
+
+function render(){
+  const live = Object.keys(LIVE).length > 0;
+  $('#live').classList.toggle('on', live); $('#liveTxt').textContent = live ? (RACES.every(r => view(r).st === 'elected') ? '개표 완료' : 'LIVE 개표 중') : (Date.now() < OPEN ? '개표 전' : '개표 대기');
+  renderSum(); renderBoard(); renderTicker();
+  document.querySelectorAll('.scene[data-id=muni],.scene[data-id=cnty]').forEach(renderCard);
+  if(M3) M3.update();
+  if(curScene().dataset.id === 'map') mapHead();
+}
+
+/* ================= 3D 지도 ================= */
+let M3 = null;
+function initMap(){
+  const box = $('#map3d'), W = 1160, H = 760;
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(W, H);
+  box.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(22, W/H, 10, 5000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8470, 1.25));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-200, 400, 250); scene.add(sun);
+  const grp = new THREE.Group(); scene.add(grp);
+  // 바다 판
+  const meshes = {}, labels = {};
+  for(const c of MAP.counties){
+    const shapes = c.polys.map(p => {
+      const toV = ring => { const a = []; for(let i=0;i<ring.length;i+=2) a.push(new THREE.Vector2(ring[i], -ring[i+1])); return a; };
+      const s = new THREE.Shape(toV(p[0])); p.slice(1).forEach(h => s.holes.push(new THREE.Path(toV(h)))); return s;
+    });
+    const geo = new THREE.ExtrudeGeometry(shapes, {depth:1, bevelEnabled:false});
+    geo.rotateX(-Math.PI/2);
+    const top = new THREE.MeshStandardMaterial({color:0xb9b5a6, roughness:.55, metalness:.05});
+    const sideM = new THREE.MeshStandardMaterial({color:0x8a8676, roughness:.8});
+    const m = new THREE.Mesh(geo, [top, sideM]); m.userData.code = c.code; m.userData.h = 4; m.scale.y = 4;
+    grp.add(m); meshes[c.code] = m;
+    for(const p of c.polys){ const pts = []; for(let i=0;i<p[0].length;i+=2) pts.push(new THREE.Vector3(p[0][i], 1.002, p[0][i+1])); pts.push(pts[0].clone());
+      m.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0xffffff, transparent:true, opacity:.9}))); }
+    const el = document.createElement('div'); $('#mlabels').appendChild(el); labels[c.code] = {el, x:c.label[0], z:c.label[1]};
+  }
+  let hover = null, auto = 0, autoT = 0, t0 = performance.now(), visible = false;
+  const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
+  box.addEventListener('pointermove', e => {
+    const b = renderer.domElement.getBoundingClientRect();
+    mv.set((e.clientX-b.left)/b.width*2-1, -(e.clientY-b.top)/b.height*2+1); ray.setFromCamera(mv, cam);
+    const hit = ray.intersectObjects(Object.values(meshes), false)[0];
+    hover = hit ? hit.object.userData.code : null; box.style.cursor = hover ? 'pointer' : '';
+    if(hover) info(hover);
+  });
+  box.addEventListener('pointerleave', () => hover = null);
+  box.addEventListener('click', e => { if(hover){ e.stopPropagation(); openRace(hover); } });
+  const order = () => [...RACES].sort((a,b) => b.muni - a.muni).map(r => r.code);
+  function info(code){
+    const v = view(BYCODE[code]);
+    $('#minfo').innerHTML = `<h3>${v.r.ko}<small>${v.r.zh} · ${v.r.muni ? '직할시' : v.r.zh.endsWith('縣') ? '현' : '시'}</small></h3>` +
+      v.sorted.slice(0,7).map(c => `<div class="mrow"><i style="background:${PARTY[c.party].color}"></i><span class="n">${esc(c.ko)}</span><span class="p">${esc(partyName(c))}</span>
+        <span class="bw"><u style="width:${c.pct}%;background:${grad(c.party,'90deg')}"></u></span><span class="v num">${v.started ? c.pct.toFixed(1)+'%' : '–'}</span></div>`).join('') +
+      `<div class="foot">개표 ${v.started ? v.counted.toFixed(1)+'%' : '전'}${v.st !== 'none' ? ' · ' + (v.st==='lead' ? '우세' : '당선 ' + ST[v.st]) : ''}<br>2022년 당선 ${v.r.prev.winnerKo}(${PARTY[v.r.prev.party].ko})</div>`;
+    Object.entries(meshes).forEach(([k,m]) => m.userData.sel = k === code);
+  }
+  function update(){
+    for(const r of RACES){
+      const v = view(r), m = meshes[r.code]; if(!m) continue;
+      const w = v.winner, k = w ? w.party : null;
+      const col = new THREE.Color(k ? PARTY[k].color : '#b9b5a6');
+      if(k && !(v.st === 'elected' || v.st === 'sure')) col.lerp(new THREE.Color('#ffffff'), v.st === 'likely' ? .12 : .3);
+      m.material[0].color.copy(col); m.material[1].color.copy(col.clone().multiplyScalar(.62));
+      m.userData.h = 4 + (v.started ? v.counted * .22 : 0) + (v.st === 'elected' || v.st === 'sure' ? 6 : 0);
+      const L = labels[r.code];
+      L.el.style.display = (['10017','10018','10020'].includes(r.code) && !m.userData.sel) ? 'none' : '';
+      L.el.innerHTML = `${SHORT(r.ko)}${v.started && w && (r.muni || m.userData.sel) ? `<small>${esc(w.ko)} ${w.pct.toFixed(0)}%</small>` : ''}`;
+    }
+    info(hover || order()[auto % 22]);
+    const V = order().map(c => view(BYCODE[c])).sort((a,b) => { const k = v => v.winner ? PRI[v.winner.party] : 9; return k(a) - k(b); });
+    const cnt = {}; V.forEach(v => { if(v.winner){ const k = v.winner.party; cnt[k] = (cnt[k]||0) + 1; } });
+    $('#mstack').innerHTML = `<div class="bar">${V.map(v => `<i title="${v.r.ko}" style="background:${v.winner ? PARTY[v.winner.party].color : '#cfcbbd'};opacity:${v.st==='elected'||v.st==='sure'?1:v.winner?.55:1}"></i>`).join('')}</div>
+      <div class="tx">${Object.entries(cnt).map(([k,n]) => `<span>${PARTY[k].ko} ${n}</span>`).join('') || '개표 전'}<span style="margin-left:auto;color:#777">1위 기준 · 진한 칸 = 당선·확실</span></div>`;
+  }
+  const v3 = new THREE.Vector3();
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!visible) return;
+    const t = (now - t0) / 1000;
+    const ang = Math.sin(t * .12) * .26;
+    cam.position.set(-35 + Math.sin(ang) * 520, 860, Math.cos(ang) * 520 + 10);
+    cam.lookAt(-35, 0, -5);
+    if(!hover && now - autoT > 2500){ autoT = now; auto++; info(order()[auto % 22]); }
+    for(const m of Object.values(meshes)){
+      const target = m.userData.h * (m.userData.sel ? 1.8 : 1) + (m.userData.sel ? 6 : 0);
+      m.scale.y += (target - m.scale.y) * .08;
+      m.material[0].emissive.setRGB(m.userData.sel ? .12 : 0, m.userData.sel ? .12 : 0, m.userData.sel ? .1 : 0);
+    }
+    renderer.render(scene, cam);
+    for(const [code, L] of Object.entries(labels)){
+      v3.set(L.x, meshes[code].scale.y + 2, L.z).project(cam);
+      L.el.style.left = ((v3.x+1)/2*W) + 'px'; L.el.style.top = ((1-v3.y)/2*H) + 'px';
+    }
+  }
+  requestAnimationFrame(loop);
+  return {update, show(on){ visible = on; }};
+}
+function mapHead(){ head('지역별 판세', '3D 지도', overall(), '색 = 1위 정당(옅으면 우세, 진하면 당선·확실) · 높이 = 개표율 · 지역을 누르면 개표 카드로 이동 · 진먼·롄장은 위치를 옮겨 확대'); }
+
+/* ================= 장면 전환 ================= */
+const scenes = [...document.querySelectorAll('.scene')];
+let cur = 0, playing = true, sceneStart = Date.now(), cardStart = Date.now();
+const curScene = () => scenes[cur];
+const dur = sc => ({sum:12, map:18, board:14, muni:6*CONFIG.cardSec, cnty:16*CONFIG.cardSec}[sc.dataset.id]) * 1000;
+$('#sbar').innerHTML = `<button class="play" id="playBtn" aria-label="자동 넘김 멈춤">❚❚</button>` + scenes.map((s,i) => `<button data-i="${i}">${s.dataset.name}</button>`).join('');
+function go(i, keepCard){
+  cur = (i + scenes.length) % scenes.length; sceneStart = cardStart = Date.now();
+  scenes.forEach((s,j) => s.classList.toggle('on', j === cur));
+  document.querySelectorAll('#sbar [data-i]').forEach(b => b.classList.toggle('on', +b.dataset.i === cur));
+  const id = curScene().dataset.id;
+  if(id === 'map'){ if(!M3){ try{ M3 = initMap(); M3.update(); }catch(e){ console.error(e); } } }
+  if(M3) M3.show(id === 'map');
+  if((id === 'muni' || id === 'cnty') && !keepCard) curRace[id] = 0;
+  render();
+}
+function openRace(code){
+  const r = BYCODE[code], id = r.muni ? 'muni' : 'cnty';
+  const list = RACES.filter(x => x.muni === r.muni); curRace[id] = list.indexOf(r);
+  go(scenes.findIndex(s => s.dataset.id === id), true);
+}
+setInterval(() => {
+  const sc = curScene(), id = sc.dataset.id, now = Date.now();
+  if(playing && (id === 'muni' || id === 'cnty') && now - cardStart > CONFIG.cardSec*1000){
+    const n = RACES.filter(r => r.muni === (id === 'muni')).length;
+    if(curRace[id] + 1 >= n){ go(cur + 1); return; }
+    curRace[id]++; cardStart = now; renderCard(sc);
+  }
+  const d = dur(sc), p = (id === 'muni' || id === 'cnty') ? ((curRace[id] + (now-cardStart)/(CONFIG.cardSec*1000)) / RACES.filter(r => r.muni === (id === 'muni')).length) : (now - sceneStart) / d;
+  const b = document.querySelector('#sbar button.on'); if(b) b.style.setProperty('--p', Math.min(100, p*100) + '%');
+  if(playing && id !== 'muni' && id !== 'cnty' && now - sceneStart > d) go(cur + 1);
+}, 200);
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-code],.nav'); if(!t) return;
+  if(t.id === 'playBtn'){ playing = !playing; t.textContent = playing ? '❚❚' : '▶'; sceneStart = cardStart = Date.now(); return; }
+  if(t.dataset.i){ go(+t.dataset.i); return; }
+  if(t.dataset.j){ const id = curScene().dataset.id; curRace[id] = +t.dataset.j; cardStart = Date.now(); renderCard(curScene()); return; }
+  if(t.dataset.code){ openRace(t.dataset.code); return; }
+  if(t.id === 'navPrev') step(-1); if(t.id === 'navNext') step(1);
+});
+function step(d){
+  const sc = curScene(), id = sc.dataset.id;
+  if(id === 'muni' || id === 'cnty'){
+    const n = RACES.filter(r => r.muni === (id === 'muni')).length, k = curRace[id] + d;
+    if(k >= 0 && k < n){ curRace[id] = k; cardStart = Date.now(); renderCard(sc); return; }
+    if(k >= n){ go(cur + 1); return; }
+  }
+  go(cur + d, d < 0 && false);
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight') step(1); else if(e.key === 'ArrowLeft') step(-1);
+  else if(e.key === ' '){ e.preventDefault(); $('#playBtn').click(); }
+  else if(e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{});
+});
+let tx = null;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+addEventListener('touchend', e => { if(tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if(Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); }, {passive:true});
+
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080), st = $('#stage');
+  st.style.transform = `scale(${s}) translate(-50%,-50%)`; st.style.transformOrigin = '0 0';
+  st.style.left = '50%'; st.style.top = '50%';
+  st.style.transform = `translate(-50%,-50%) scale(${s})`; st.style.transformOrigin = '50% 50%';
+}
+addEventListener('resize', fit); fit();
+function clocks(){
+  const f = tz => new Date().toLocaleTimeString('ko-KR', {timeZone:tz, hour:'2-digit', minute:'2-digit', hour12:false});
+  $('#clkS').textContent = f('Asia/Seoul'); $('#clkT').textContent = f('Asia/Taipei');
+}
+setInterval(clocks, 1000); clocks();
+
+/* ================= 시작 ================= */
+(async () => {
+  const [c, m] = await Promise.all([fetch('data/candidates.json').then(r => r.json()), fetch('data/map.json').then(r => r.json())]);
+  RACES = c.races; RACES.forEach(r => BYCODE[r.code] = r); MAP = m;
+  // 한자 이름용 글꼴(필요한 글자만)
+  const chars = [...new Set(RACES.flatMap(r => r.cands.map(x => x.zh)).join('') + '號無他')].join('');
+  const lk = document.createElement('link'); lk.rel = 'stylesheet';
+  lk.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap&text=' + encodeURIComponent(chars);
+  document.head.appendChild(lk);
+  const s = Q.get('scene'); go(s ? Math.max(0, scenes.findIndex(x => x.dataset.id === s)) : 0);
+  if(Q.get('race')) openRace(Q.get('race'));
+  await refresh(); setInterval(refresh, CONFIG.refreshSec * 1000);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

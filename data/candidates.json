@@ -1,0 +1,1152 @@
+{
+ "note": "후보 명단·기호: osisdie/taiwan-voting-map(MIT) elections/2026-local/candidates.json — 중선회 공보 기준. 한글 표기는 국립국어원 중국어 표기법(표준중국어 발음)으로 자동 변환",
+ "races": [
+  {
+   "code": "10017",
+   "c3": "KEE",
+   "zh": "基隆市",
+   "ko": "지룽시",
+   "en": "Keelung",
+   "type": "市長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "童子瑋",
+     "ko": "동자위",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "魏造文",
+     "ko": "위조문",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "謝國樑",
+     "ko": "사국량",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "謝國樑",
+    "winnerKo": "사국량",
+    "party": "kmt",
+    "pct": 52.92,
+    "turnout": 60.16,
+    "electorate": 307913
+   }
+  },
+  {
+   "code": "63000",
+   "c3": "TPE",
+   "zh": "臺北市",
+   "ko": "타이베이시",
+   "en": "Taipei",
+   "type": "直轄市長",
+   "muni": true,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "郭璽",
+     "ko": "곽새",
+     "py": "",
+     "party": "oth",
+     "partyZh": "台灣麻將最大黨",
+     "partyKo": "대만마작최대당"
+    },
+    {
+     "no": 2,
+     "zh": "林志成",
+     "ko": "임지성",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "沈伯洋",
+     "ko": "심백양",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 4,
+     "zh": "蕭文乾",
+     "ko": "소문건",
+     "py": "",
+     "party": "oth",
+     "partyZh": "臺灣SoR無法黨",
+     "partyKo": "대만SoR무법당"
+    },
+    {
+     "no": 5,
+     "zh": "蔣萬安",
+     "ko": "장만안",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 6,
+     "zh": "唐新民",
+     "ko": "당신민",
+     "py": "",
+     "party": "oth",
+     "partyZh": "三勢團結促進聯盟",
+     "partyKo": "삼세단결촉진연맹"
+    }
+   ],
+   "prev": {
+    "winnerZh": "蔣萬安",
+    "winnerKo": "장만안",
+    "party": "kmt",
+    "pct": 42.29,
+    "turnout": 67.7,
+    "electorate": 2026769
+   }
+  },
+  {
+   "code": "65000",
+   "c3": "NWT",
+   "zh": "新北市",
+   "ko": "신베이시",
+   "en": "New Taipei",
+   "type": "直轄市長",
+   "muni": true,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "蘇巧慧",
+     "ko": "소교혜",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "蘇輝湟",
+     "ko": "소휘황",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "李四川",
+     "ko": "이사천",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "侯友宜",
+    "winnerKo": "후우의",
+    "party": "kmt",
+    "pct": 62.42,
+    "turnout": 56.6,
+    "electorate": 3316517
+   }
+  },
+  {
+   "code": "68000",
+   "c3": "TAO",
+   "zh": "桃園市",
+   "ko": "타오위안시",
+   "en": "Taoyuan",
+   "type": "直轄市長",
+   "muni": true,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "黃世杰",
+     "ko": "황세걸",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "張善政",
+     "ko": "장선정",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "張善政",
+    "winnerKo": "장선정",
+    "party": "kmt",
+    "pct": 52.02,
+    "turnout": 59.46,
+    "electorate": 1825127
+   }
+  },
+  {
+   "code": "10004",
+   "c3": "HSQ",
+   "zh": "新竹縣",
+   "ko": "신주현",
+   "en": "Hsinchu County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "鄭朝方",
+     "ko": "정조방",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "徐欣瑩",
+     "ko": "서흔영",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 3,
+     "zh": "朱定瑀",
+     "ko": "주정우",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "楊文科",
+    "winnerKo": "양문과",
+    "party": "kmt",
+    "pct": 63.36,
+    "turnout": 58.98,
+    "electorate": 452720
+   }
+  },
+  {
+   "code": "10018",
+   "c3": "HSZ",
+   "zh": "新竹市",
+   "ko": "신주시",
+   "en": "Hsinchu",
+   "type": "市長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "高虹安",
+     "ko": "고홍안",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "何志勇",
+     "ko": "하지용",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "莊競程",
+     "ko": "장경정",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "高虹安",
+    "winnerKo": "고홍안",
+    "party": "tpp",
+    "pct": 45.02,
+    "turnout": 62.94,
+    "electorate": 350758
+   }
+  },
+  {
+   "code": "10005",
+   "c3": "MIA",
+   "zh": "苗栗縣",
+   "ko": "먀오리현",
+   "en": "Miaoli County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "陳品安",
+     "ko": "진품안",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "鍾東錦",
+     "ko": "종동금",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "鍾東錦",
+    "winnerKo": "종동금",
+    "party": "ind",
+    "pct": 42.66,
+    "turnout": 67.2,
+    "electorate": 443908
+   }
+  },
+  {
+   "code": "66000",
+   "c3": "TXG",
+   "zh": "臺中市",
+   "ko": "타이중시",
+   "en": "Taichung",
+   "type": "直轄市長",
+   "muni": true,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "何欣純",
+     "ko": "하흔순",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "洪麗華",
+     "ko": "홍려화",
+     "py": "",
+     "party": "oth",
+     "partyZh": "司法正義黨",
+     "partyKo": "사법정의당"
+    },
+    {
+     "no": 3,
+     "zh": "江啟臣",
+     "ko": "강계신",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "盧秀燕",
+    "winnerKo": "노수연",
+    "party": "kmt",
+    "pct": 59.35,
+    "turnout": 60.01,
+    "electorate": 2274107
+   }
+  },
+  {
+   "code": "10007",
+   "c3": "CHA",
+   "zh": "彰化縣",
+   "ko": "장화현",
+   "en": "Changhua County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "陳素月",
+     "ko": "진소월",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "魏平政",
+     "ko": "위평정",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 3,
+     "zh": "邱建富",
+     "ko": "구건부",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 4,
+     "zh": "陳重嘉",
+     "ko": "진중가",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "王惠美",
+    "winnerKo": "왕혜미",
+    "party": "kmt",
+    "pct": 56.75,
+    "turnout": 64.9,
+    "electorate": 1028606
+   }
+  },
+  {
+   "code": "10008",
+   "c3": "NAN",
+   "zh": "南投縣",
+   "ko": "난터우현",
+   "en": "Nantou County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "許淑華",
+     "ko": "허숙화",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 2,
+     "zh": "温世政",
+     "ko": "온세정",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "許淑華",
+    "winnerKo": "허숙화",
+    "party": "kmt",
+    "pct": 55.99,
+    "turnout": 69.08,
+    "electorate": 406195
+   }
+  },
+  {
+   "code": "10009",
+   "c3": "YUN",
+   "zh": "雲林縣",
+   "ko": "윈린현",
+   "en": "Yunlin County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "吳炳輝",
+     "ko": "오병휘",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "張嘉郡",
+     "ko": "장가군",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 3,
+     "zh": "劉建國",
+     "ko": "유건국",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 4,
+     "zh": "林佳瑜",
+     "ko": "임가유",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "張麗善",
+    "winnerKo": "장려선",
+    "party": "kmt",
+    "pct": 56.57,
+    "turnout": 67.35,
+    "electorate": 559273
+   }
+  },
+  {
+   "code": "10010",
+   "c3": "CYQ",
+   "zh": "嘉義縣",
+   "ko": "자이현",
+   "en": "Chiayi County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "吳品叡",
+     "ko": "오품예",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "蔡易餘",
+     "ko": "채이여",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "翁章梁",
+    "winnerKo": "옹장량",
+    "party": "dpp",
+    "pct": 62.85,
+    "turnout": 67.32,
+    "electorate": 422568
+   }
+  },
+  {
+   "code": "10020",
+   "c3": "CYI",
+   "zh": "嘉義市",
+   "ko": "자이시",
+   "en": "Chiayi",
+   "type": "市長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "王義成",
+     "ko": "왕의성",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "陳愷璜",
+     "ko": "진개황",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "張啓楷",
+     "ko": "장계해",
+     "py": "",
+     "party": "tpp",
+     "partyZh": "民眾黨",
+     "partyKo": "민중당"
+    },
+    {
+     "no": 4,
+     "zh": "王美惠",
+     "ko": "왕미혜",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 5,
+     "zh": "黃宏成台灣阿成世界偉人財神總統",
+     "ko": "황굉성대만아성세계위인재신총통",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "黃敏惠",
+    "winnerKo": "황민혜",
+    "party": "kmt",
+    "pct": 63.82,
+    "turnout": 43.99,
+    "electorate": 214130
+   }
+  },
+  {
+   "code": "67000",
+   "c3": "TNN",
+   "zh": "臺南市",
+   "ko": "타이난시",
+   "en": "Tainan",
+   "type": "直轄市長",
+   "muni": true,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "蕭燐洪",
+     "ko": "소린홍",
+     "py": "",
+     "party": "oth",
+     "partyZh": "臺灣SoR無法黨",
+     "partyKo": "대만SoR무법당"
+    },
+    {
+     "no": 2,
+     "zh": "謝龍介",
+     "ko": "사룡개",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 3,
+     "zh": "陳亭妃",
+     "ko": "진정비",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 4,
+     "zh": "葉人文",
+     "ko": "섭인문",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "黃偉哲",
+    "winnerKo": "황위철",
+    "party": "dpp",
+    "pct": 48.8,
+    "turnout": 58.68,
+    "electorate": 1548203
+   }
+  },
+  {
+   "code": "64000",
+   "c3": "KHH",
+   "zh": "高雄市",
+   "ko": "가오슝시",
+   "en": "Kaohsiung",
+   "type": "直轄市長",
+   "muni": true,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "張靜",
+     "ko": "장정",
+     "py": "",
+     "party": "oth",
+     "partyZh": "司法改革黨",
+     "partyKo": "사법개혁당"
+    },
+    {
+     "no": 2,
+     "zh": "王肇民",
+     "ko": "왕조민",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "柯志恩",
+     "ko": "가지은",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 4,
+     "zh": "洪方隆",
+     "ko": "홍방륭",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 5,
+     "zh": "賴瑞隆",
+     "ko": "뇌서륭",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "陳其邁",
+    "winnerKo": "진기매",
+    "party": "dpp",
+    "pct": 58.1,
+    "turnout": 58.61,
+    "electorate": 2282623
+   }
+  },
+  {
+   "code": "10013",
+   "c3": "PIF",
+   "zh": "屏東縣",
+   "ko": "핑둥현",
+   "en": "Pingtung County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "蘇清泉",
+     "ko": "소청천",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 2,
+     "zh": "周春米",
+     "ko": "주춘미",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "周春米",
+    "winnerKo": "주춘미",
+    "party": "dpp",
+    "pct": 49.09,
+    "turnout": 67.18,
+    "electorate": 679330
+   }
+  },
+  {
+   "code": "10002",
+   "c3": "ILA",
+   "zh": "宜蘭縣",
+   "ko": "이란현",
+   "en": "Yilan County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "林國漳",
+     "ko": "임국장",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 2,
+     "zh": "陳宏毅",
+     "ko": "진굉의",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "吳宗憲",
+     "ko": "오종헌",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 4,
+     "zh": "劉燦輝",
+     "ko": "유찬휘",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 5,
+     "zh": "楊鉯婷",
+     "ko": "양이정",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "林姿妙",
+    "winnerKo": "임자묘",
+    "party": "kmt",
+    "pct": 50.76,
+    "turnout": 64.28,
+    "electorate": 374779
+   }
+  },
+  {
+   "code": "10015",
+   "c3": "HUA",
+   "zh": "花蓮縣",
+   "ko": "화롄현",
+   "en": "Hualien County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "魏嘉賢",
+     "ko": "위가현",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "張峻",
+     "ko": "장준",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "游淑貞",
+     "ko": "유숙정",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 4,
+     "zh": "羅佩秦",
+     "ko": "나패진",
+     "py": "",
+     "party": "oth",
+     "partyZh": "台灣工黨",
+     "partyKo": "대만노동당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "徐榛蔚",
+    "winnerKo": "서진위",
+    "party": "kmt",
+    "pct": 64.73,
+    "turnout": 57.56,
+    "electorate": 266058
+   }
+  },
+  {
+   "code": "10014",
+   "c3": "TTT",
+   "zh": "臺東縣",
+   "ko": "타이둥현",
+   "en": "Taitung County",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "李吳穎智",
+     "ko": "이오영지",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "陳瑩",
+     "ko": "진영",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 3,
+     "zh": "王志偉",
+     "ko": "왕지위",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 4,
+     "zh": "吳秀華",
+     "ko": "오수화",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    }
+   ],
+   "prev": {
+    "winnerZh": "饒慶鈴",
+    "winnerKo": "요경령",
+    "party": "kmt",
+    "pct": 61.22,
+    "turnout": 64.79,
+    "electorate": 177853
+   }
+  },
+  {
+   "code": "10016",
+   "c3": "PEN",
+   "zh": "澎湖縣",
+   "ko": "펑후현",
+   "en": "Penghu",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "許智富",
+     "ko": "허지부",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "周倪安",
+     "ko": "주예안",
+     "py": "",
+     "party": "oth",
+     "partyZh": "台聯黨",
+     "partyKo": "대만단결연맹"
+    },
+    {
+     "no": 3,
+     "zh": "葉竹林",
+     "ko": "섭죽림",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 4,
+     "zh": "吳淑瑾",
+     "ko": "오숙근",
+     "py": "",
+     "party": "dpp",
+     "partyZh": "民進黨",
+     "partyKo": "민진당"
+    },
+    {
+     "no": 5,
+     "zh": "陳振中",
+     "ko": "진진중",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 6,
+     "zh": "陳盡川",
+     "ko": "진진천",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "陳光復",
+    "winnerKo": "진광복",
+    "party": "dpp",
+    "pct": 36.64,
+    "turnout": 58.51,
+    "electorate": 90360
+   }
+  },
+  {
+   "code": "09020",
+   "c3": "KIN",
+   "zh": "金門縣",
+   "ko": "진먼현",
+   "en": "Kinmen",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "張國威",
+     "ko": "장국위",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 2,
+     "zh": "李文良",
+     "ko": "이문량",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 3,
+     "zh": "洪和成",
+     "ko": "홍화성",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 4,
+     "zh": "張火木",
+     "ko": "장화목",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 5,
+     "zh": "陳玉珍",
+     "ko": "진옥진",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 6,
+     "zh": "梁文韜",
+     "ko": "양문도",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    },
+    {
+     "no": 7,
+     "zh": "黃世團",
+     "ko": "황세단",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "陳福海",
+    "winnerKo": "진복해",
+    "party": "ind",
+    "pct": 49.34,
+    "turnout": 39.32,
+    "electorate": 122294
+   }
+  },
+  {
+   "code": "09007",
+   "c3": "LIE",
+   "zh": "連江縣",
+   "ko": "롄장현",
+   "en": "Matsu Islands",
+   "type": "縣長",
+   "muni": false,
+   "cands": [
+    {
+     "no": 1,
+     "zh": "王忠銘",
+     "ko": "왕충명",
+     "py": "",
+     "party": "kmt",
+     "partyZh": "國民黨",
+     "partyKo": "국민당"
+    },
+    {
+     "no": 2,
+     "zh": "曹爾元",
+     "ko": "조이원",
+     "py": "",
+     "party": "ind",
+     "partyZh": "無黨籍",
+     "partyKo": "무소속"
+    }
+   ],
+   "prev": {
+    "winnerZh": "王忠銘",
+    "winnerKo": "왕충명",
+    "party": "kmt",
+    "pct": 50.99,
+    "turnout": 72.99,
+    "electorate": 11810
+   }
+  }
+ ]
+}
