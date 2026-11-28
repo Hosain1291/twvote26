@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-28T20:59:57+08:00",
+ "checkedAt": "2026-11-28T21:01:02+08:00",
  "sources": {
   "udn": {
    "ok": true,
@@ -23,8 +23,8 @@
   },
   "newtalk": {
    "ok": true,
-   "races": 22,
-   "note": "22개 선거구"
+   "races": 0,
+   "note": "0개 선거구"
   },
   "osisdie": {
    "ok": true,
