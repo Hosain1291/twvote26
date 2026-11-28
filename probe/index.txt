@@ -1,11 +1,0 @@
-r1 votecounting?sort=count HTTP/2 200  access-control-allow-origin: 
-access-control-allow-methods: GET
-access-control-allow-headers: Content-Type
-access-control-allow-credentials: true
-r2 votecounting_mayor?city=63000&sort=count HTTP/2 200  access-control-allow-credentials: true
-r3 votecounting_mayor?city=%E8%87%BA%E5%8C%97%E5%B8%82&sort=count HTTP/2 200  access-control-allow-credentials: true
-r4 setting HTTP/2 200  access-control-allow-origin: 
-access-control-allow-methods: GET
-access-control-allow-headers: Content-Type
-access-control-allow-credentials: true
-r5 votecounting_first HTTP/2 200  access-control-allow-credentials: true

@@ -21,8 +21,9 @@
 
 | 출처 | 내용 |
 |---|---|
-| **TVBS** [개표 페이지](https://news.tvbs.com.tw/events/2026election/vote) `mayor.json` | 1순위. 방송사 집계라 가장 빠름, 브라우저에서 15~20초마다 직접 읽음. 투표소 수가 없어서 개표율은 2022년 투표수 대비 추정("약 xx%") |
-| **중선회 공식 계표 사이트** [vote.cec.gov.tw](https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html) | 2순위. 현·시장 페이지를 1분마다 읽음 (GitHub Actions 경유) |
+| **연합보(UDN)** [개표 페이지](https://udn.com/vote2026/mayor) `/vote2026/api/votecounting` | 1순위. 투표소 개표 수까지 있음. 브라우저 직접 접근이 막혀 있어 GitHub Actions가 1분마다 받아 `api/results.json`에 저장 |
+| **TVBS** [개표 페이지](https://news.tvbs.com.tw/events/2026election/vote) `mayor.json` | 2순위. 방송사 집계, 브라우저에서 15~20초마다 직접 읽음. 투표소 수가 없어서 개표율은 2022년 투표수 대비 추정("약 xx%") |
+| **중선회 공식 계표 사이트** [vote.cec.gov.tw](https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html) | 3순위. 현·시장 페이지를 1분마다 읽음 (GitHub Actions 경유) |
 | [outsider987/vote](https://github.com/outsider987/vote) `vote-live` | 중선회 개표 페이지를 받아 공개하는 `results.json` (브라우저에서 직접 읽음) |
 | 신두커(Newtalk) 개표 JSON | Newtalk 개표 페이지가 쓰는 현·시장 결과 |
 | [osisdie/taiwan-voting-map](https://github.com/osisdie/taiwan-voting-map) | 台灣選情戰情室 `/api/results` |

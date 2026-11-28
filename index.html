@@ -311,6 +311,7 @@ import * as THREE from 'three';
 
 /* ================= 설정 =================
  * 개표 데이터는 모두 대만 중앙선거위원회(中選會) 결과를 옮긴 것입니다.
+ *  ① api/results.json 의 연합보(UDN) 값이 1순위 (UDN은 브라우저 직접 호출을 막아서 레포 API로 받음)
  *  ⓪ TVBS             — TVBS 개표 페이지가 쓰는 mayor.json (방송사 집계, 가장 빠름 · 개표율은 추정)
  *  ① api/results.json  — 이 레포의 GitHub Actions가 1분마다 여러 출처를 모아 저장
  *  ② vote-live         — outsider987/vote 프로젝트가 중선회 개표 페이지를 받아 공개(CORS 허용)
@@ -320,8 +321,8 @@ import * as THREE from 'three';
 const Q = new URLSearchParams(location.search);
 const CONFIG = {
   sources: Q.get('src') ? [Q.get('src')] : [
-    'https://news.tvbs.com.tw/events/2026election/json/2026/mayor.json',   // TVBS 개표 JSON (CORS 허용, 15초마다 갱신)
-    'api/results.json',
+    'api/results.json',                                                     // 연합보(UDN) 값 — Actions가 1분마다 받아 옴 (UDN은 브라우저 직접 접근을 막음)
+    'https://news.tvbs.com.tw/events/2026election/json/2026/mayor.json',   // TVBS 개표 JSON (예비, CORS 허용)
     'https://vote-live.outsider987.workers.dev/results.json',
     'https://backendapi.newtalk.tw/api/v1/elections/2026-local/mayors/results/all',
   ],
@@ -421,7 +422,7 @@ function parse(d, url){
   if(ts && ts < OPEN) return {};
   return {races: out, src};
 }
-const score = x => (x.final?1e12:0) + x.votes*10 + x.counted/100;   // 득표가 많이 쌓인 출처 우선
+const score = x => (x.src === 'udn' ? 1e15 : 0) + (x.final?1e12:0) + x.votes*10 + x.counted/100;   // 연합보 우선, 없으면 득표가 많이 쌓인 출처
 
 async function fetchJSON(u){
   const r = await fetch(u + (u.includes('?')?'&':'?') + '_=' + Math.floor(Date.now()/15000), {cache:'no-store'});
