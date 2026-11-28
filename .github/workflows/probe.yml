@@ -1,0 +1,20 @@
+name: UDN 확인(임시)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -rf probe; mkdir -p probe; cd probe
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          curl -sSL -m 25 -A "$UA" -o page.html -w "%{http_code}\n" https://udn.com/vote2026/mayor > index.txt 2>&1 || true
+          grep -oE '(src|href)="[^"]+\.(js|json)[^"]*"' page.html | sed -E 's/^(src|href)="//;s/"$//' | sort -u > assets.txt || true
+          n=0
+          while read a; do n=$((n+1)); case "$a" in http*) u="$a";; //*) u="https:$a";; /*) u="https://udn.com$a";; *) u="https://udn.com/vote2026/$a";; esac
+            curl -sSL -m 25 -A "$UA" -o js$n.txt "$u"; echo "js$n $u $(wc -c < js$n.txt)" >> index.txt; done < assets.txt
+          cat page.html js*.txt 2>/dev/null | grep -oE '["'"'"'`][^"'"'"'` <>]*(json|api|/data/)[^"'"'"'` <>]*["'"'"'`]' | sort -u > found.txt || true
+          cd ..; git config user.name twvote26-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe; git commit -qm "probe udn" && git pull -q --rebase origin main && git push -q origin HEAD:main
